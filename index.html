@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAGA COLLECTIBLES — Webstore Resmi Figurine Game China</title>
+  <style>
+    /* Reset & Variabel Desain */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-body: #0b0d12;
+      --bg-surface: #12151e;
+      --bg-card: #171b26;
+      --border: #252a38;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --text-main: #f3f4f6;
+      --text-muted: #9aa3b2;
+      --gold: #d4af37;
+      --gold-light: #f3d778;
+      --crimson: #c83e3b;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background: linear-gradient(90deg, #1b1214 0%, #241819 50%, #1b1214 100%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      font-size: 0.72rem;
+      letter-spacing: 0.6px;
+      color: var(--gold-light);
+      padding: 8px 0;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-right {
+      color: var(--text-muted);
+    }
+
+    /* Header */
+    .site-header {
+      background-color: rgba(11, 13, 18, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.3rem;
+      letter-spacing: 1.6px;
+      color: var(--gold);
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .nav-item.active {
+      color: var(--gold-light);
+      background-color: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box-visual {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      min-width: 195px;
+    }
+
+    .icon-badge-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .badge-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: var(--crimson);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero Section (Tanpa Gambar) */
+    .hero-section {
+      padding: 30px 0 22px;
+    }
+
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 85% 40%, #2a1a1d 0%, #161822 52%, #11131b 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 38px 44px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: radial-gradient(#d4af37 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tag-crimson {
+      background-color: rgba(200, 62, 59, 0.22);
+      color: #ff8a87;
+      border: 1px solid rgba(200, 62, 59, 0.5);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .tag-gold {
+      background-color: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .hero-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.35rem;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #e4e7ec;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    .hero-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .spec-box {
+      background-color: rgba(11, 13, 18, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-k {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .spec-v {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .hero-price-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .price-now-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-now {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .discount-pill {
+      background-color: var(--crimson);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .hero-static-cta {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.05));
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Franchise Strip */
+    .franchise-section {
+      padding: 10px 0 26px;
+    }
+
+    .franchise-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .franchise-pill {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .f-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .franchise-pill strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .franchise-pill span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Catalog Section */
+    .catalog-section {
+      padding: 20px 0 46px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.65rem;
+    }
+
+    .section-meta-info {
+      display: flex;
+      gap: 10px;
+    }
+
+    .meta-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 8px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    /* Product Card */
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .product-stage {
+      position: relative;
+      height: 260px;
+      background-color: #0e1016;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .product-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .product-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 13, 18, 0.55) 0%, rgba(11, 13, 18, 0) 40%);
+      pointer-events: none;
+    }
+
+    .stage-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .game-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background-color: rgba(11, 13, 18, 0.85);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .edition-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: rgba(11, 13, 18, 0.85);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .product-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-maker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .rating-text {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .product-name {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .product-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .spec-pill {
+      font-size: 0.71rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .product-bottom {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-old-sm {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-main-sm {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .status-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .status-ready {
+      background-color: rgba(46, 160, 107, 0.16);
+      color: #5ce0a0;
+      border: 1px solid rgba(46, 160, 107, 0.4);
+    }
+
+    .status-po {
+      background-color: rgba(217, 130, 43, 0.16);
+      color: #f6b262;
+      border: 1px solid rgba(217, 130, 43, 0.4);
+    }
+
+    .status-limited {
+      background-color: rgba(200, 62, 59, 0.18);
+      color: #ff8582;
+      border: 1px solid rgba(200, 62, 59, 0.45);
+    }
+
+    /* Studio Banner */
+    .studio-section {
+      padding: 8px 0 36px;
+    }
+
+    .studio-banner {
+      background: linear-gradient(135deg, #161923 0%, #1b171c 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .studio-text {
+      max-width: 500px;
+    }
+
+    .studio-text h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      margin: 10px 0 6px;
+    }
+
+    .studio-text p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .studio-logos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .studio-chip {
+      background-color: var(--bg-body);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--gold-light);
+    }
+
+    /* Trust Section */
+    .trust-section {
+      padding: 8px 0 54px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .trust-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .trust-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .trust-card h4 {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .trust-card p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 46px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-logo {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--gold);
+      font-size: 1.15rem;
+      letter-spacing: 1.2px;
+      margin-bottom: 10px;
+    }
+
+    .footer-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      max-width: 340px;
+    }
+
+    .payment-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .payment-badges span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .footer-col h5 {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsif */
+    @media (max-width: 1120px) {
+      .catalog-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .franchise-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 880px) {
+      .hero-banner {
+        padding: 28px 24px;
+      }
+      .hero-specs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .nav-links,
+      .search-box-visual {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .catalog-grid,
+      .franchise-grid,
+      .trust-grid,
+      .footer-grid,
+      .studio-logos {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>✦ GRATIS PACKING KAYU &amp; ASURANSI PENGIRIMAN KE SELURUH INDONESIA</span>
+      <span class="top-bar-right">100% PRODUK BERLISENSI RESMI • KATALOG EDISI 2025</span>
+    </div>
+  </div>
+
+  <!-- Main Header / Navbar (Tampilan Statis) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="42" height="42" fill="none">
+            <rect x="2" y="2" width="40" height="40" rx="10" fill="#1a1518" stroke="#d4af37" stroke-width="1.8"/>
+            <path d="M13 30V14L22 23L31 14V30" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 11L22 7L26 11" stroke="#c83e3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name">NAGA COLLECTIBLES</h1>
+          <p class="brand-tagline">Official Chinese Game Figures &amp; Collector Statues</p>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Visual (Non-Interaktif) -->
+      <nav class="nav-links" aria-label="Kategori Katalog">
+        <span class="nav-item active">Semua Koleksi</span>
+        <span class="nav-item">Scale 1/6 &amp; 1/7</span>
+        <span class="nav-item">Resin Statue</span>
+        <span class="nav-item">Pre-Order</span>
+        <span class="nav-item">Limited Edition</span>
+      </nav>
+
+      <!-- Visual Search & Cart Badge (Non-Interaktif) -->
+      <div class="header-actions" aria-hidden="true">
+        <div class="search-box-visual">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="9" cy="9" r="6"/>
+            <path d="M14 14L18 18" stroke-linecap="round"/>
+          </svg>
+          <span>Cari karakter / game...</span>
+        </div>
+        <div class="icon-badge-box">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M6 6L5 3H2"/>
+          </svg>
+          <span class="badge-count">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner Showcase (Tanpa Gambar) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-pattern" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="tag-crimson">KATALOG RESMI 2025</span>
+              <span class="tag-gold">LISENSI ORIGINAL TIONGKOK</span>
+            </div>
+            <h2 class="hero-title">Galeri Kolektor<br><span>Figurine &amp; Statue Game China</span></h2>
+            <p class="hero-subtitle">Koleksi Terkurasi Scale 1/6, 1/7, dan Resin Statue Premium</p>
+            <p class="hero-desc">
+              Temukan 30 koleksi figurine karakter ikonik dari game populer Tiongkok dengan kualitas pahatan detail,
+              pewarnaan presisi tingkat museum, dan jaminan keaslian resmi langsung dari pabrikan.
+            </p>
+
+            <div class="hero-specs-grid">
+              <div class="spec-box">
+                <span class="spec-k">Total Katalog</span>
+                <span class="spec-v">30 Produk</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-k">Skala Tersedia</span>
+                <span class="spec-v">1/6 &amp; 1/7 Scale</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-k">Material</span>
+                <span class="spec-v">PVC, ABS &amp; Resin</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-k">Pengiriman</span>
+                <span class="spec-v">Packing Kayu Aman</span>
+              </div>
+            </div>
+
+            <div class="hero-price-area">
+              <div class="price-stack">
+                <div class="price-now-row">
+                  <span class="price-now">Mulai Rp 2.450.000</span>
+                  <span class="discount-pill">READY &amp; PRE-ORDER</span>
+                </div>
+              </div>
+              <div class="hero-static-cta">
+                <span>100% Original • Garansi Pengiriman</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strip Franchise Game Populer -->
+    <section class="franchise-section">
+      <div class="container">
+        <div class="franchise-grid">
+          <div class="franchise-pill">
+            <span class="f-dot" style="background:#d4af37"></span>
+            <div>
+              <strong>Genshin Impact</strong>
+              <span>6 Koleksi</span>
+            </div>
+          </div>
+          <div class="franchise-pill">
+            <span class="f-dot" style="background:#48c9b0"></span>
+            <div>
+              <strong>Honkai: Star Rail</strong>
+              <span>5 Koleksi</span>
+            </div>
+          </div>
+          <div class="franchise-pill">
+            <span class="f-dot" style="background:#c83e3b"></span>
+            <div>
+              <strong>Black Myth: Wukong</strong>
+              <span>4 Koleksi</span>
+            </div>
+          </div>
+          <div class="franchise-pill">
+            <span class="f-dot" style="background:#7aa2f7"></span>
+            <div>
+              <strong>Wuthering Waves</strong>
+              <span>4 Koleksi</span>
+            </div>
+          </div>
+          <div class="franchise-pill">
+            <span class="f-dot" style="background:#4ea8de"></span>
+            <div>
+              <strong>Honor of Kings</strong>
+              <span>4 Koleksi</span>
+            </div>
+          </div>
+          <div class="franchise-pill">
+            <span class="f-dot" style="background:#e0565b"></span>
+            <div>
+              <strong>Naraka &amp; Arknights</strong>
+              <span>7 Koleksi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Produk Utama -->
+    <section class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">KATALOG KURASI KOLEKTOR</span>
+            <h2 class="section-title">Koleksi Lengkap 30 Figurine &amp; Statue</h2>
+          </div>
+          <div class="section-meta-info">
+            <span class="meta-badge" id="catalog-count">30 Produk Tersedia</span>
+            <span class="meta-badge">Urutan: Unggulan</span>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Banner Studio & Pabrikan Resmi -->
+    <section class="studio-section">
+      <div class="container studio-banner">
+        <div class="studio-text">
+          <span class="tag-gold">MITRA PABRIKAN RESMI</span>
+          <h3>Kualitas Pahatan &amp; Cat Tingkat Museum</h3>
+          <p>Setiap produk dalam katalog Naga Collectibles diproduksi oleh studio ternama asal Tiongkok dengan pengawasan kualitas ketat langsung dari pemegang lisensi game.</p>
+        </div>
+        <div class="studio-logos">
+          <div class="studio-chip">APEX-TOYS</div>
+          <div class="studio-chip">MYETHOS</div>
+          <div class="studio-chip">miHoYo OFFICIAL</div>
+          <div class="studio-chip">GAME SCIENCE</div>
+          <div class="studio-chip">GOOD SMILE SHANGHAI</div>
+          <div class="studio-chip">RIBOSE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan Layanan Toko -->
+    <section class="trust-section">
+      <div class="container trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
+              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h4>100% Original Berlisensi</h4>
+          <p>Jaminan produk asli dengan segel hologram resmi pabrikan, bukan bootleg atau recast.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
+              <rect x="3" y="7" width="18" height="14" rx="2"/>
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              <path d="M3 13h18"/>
+            </svg>
+          </div>
+          <h4>Double Box &amp; Packing Kayu</h4>
+          <p>Perlindungan maksimal dengan busa pelindung sudut, bubble wrap tebal, dan peti kayu.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 3"/>
+            </svg>
+          </div>
+          <h4>Update Batch Pre-Order</h4>
+          <p>Pemantauan jadwal rilis langsung dari gudang Shanghai &amp; Shenzhen hingga tiba di Indonesia.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h4>Konsultasi Kolektor</h4>
+          <p>Tim kami siap membantu informasi detail dimensi lemari pajang, bahan, dan perawatan figure.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Lengkap -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col-main">
+        <h4 class="footer-logo">NAGA COLLECTIBLES</h4>
+        <p class="footer-desc">
+          Destinasi utama kolektor figurine, nendoroid, dan resin statue resmi dari industri game Tiongkok.
+          Halaman ini merupakan tampilan katalog statis.
+        </p>
+        <div class="payment-badges">
+          <span>BCA</span>
+          <span>MANDIRI</span>
+          <span>QRIS</span>
+          <span>VISA / MC</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Kategori Game</h5>
+        <ul>
+          <li>Genshin Impact</li>
+          <li>Honkai: Star Rail</li>
+          <li>Black Myth: Wukong</li>
+          <li>Wuthering Waves</li>
+          <li>Honor of Kings &amp; Naraka</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Informasi Katalog</h5>
+        <ul>
+          <li>Panduan Skala Figurine</li>
+          <li>Ketentuan Pre-Order</li>
+          <li>Standar Packing Kayu</li>
+          <li>Garansi Keaslian</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Jam Operasional</h5>
+        <ul>
+          <li>Senin – Jumat: 09.00 – 18.00</li>
+          <li>Sabtu: 10.00 – 15.00</li>
+          <li>Jakarta Barat, Indonesia</li>
+          <li>admin@nagacollectibles.id</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2025 Naga Collectibles Indonesia. Seluruh hak cipta karakter dimiliki oleh masing-masing pengembang game.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Daftar 30 gambar lokal di folder images/ (nama file persis tanpa diubah satu huruf pun)
+    const catalogItems = [
+      {
+        img: "images/Anime_figurine_of_fox_spirit_627818a1.jpg",
+        name: "Nine-Tailed Fox Spirit — Kitsune Ver.",
+        game: "Genshin Impact",
+        edition: "Collector Ver.",
+        maker: "miHoYo × APEX-TOYS",
+        rating: "4.9 (184)",
+        scale: "1/7 Scale",
+        height: "27 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.150.000",
+        price: "Rp 2.850.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Archery_princess_figure_pulling_bow_cdc821f3.jpg",
+        name: "Archery Princess — Moonlit Bow",
+        game: "Honor of Kings",
+        edition: "Myethos Art",
+        maker: "Tencent × Myethos",
+        rating: "4.9 (132)",
+        scale: "1/7 Scale",
+        height: "28 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.400.000",
+        price: "Rp 3.050.000",
+        status: "Pre-Order",
+        statusClass: "status-po"
+      },
+      {
+        img: "images/Armored_paladin_holding_massive_…_097fd1c7.jpg",
+        name: "Armored Paladin — Greatshield Ver.",
+        game: "Arknights",
+        edition: "Heavy Armor",
+        maker: "Hypergryph × APEX",
+        rating: "4.8 (96)",
+        scale: "1/7 Scale",
+        height: "30 cm",
+        material: "Polystone",
+        oldPrice: "Rp 4.200.000",
+        price: "Rp 3.850.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Armored_warrior_maiden_holding_s…_988bf65d.jpg",
+        name: "Armored Valkyrie — Crimson Blade",
+        game: "Honkai: Star Rail",
+        edition: "Deluxe Base",
+        maker: "miHoYo Official",
+        rating: "5.0 (210)",
+        scale: "1/7 Scale",
+        height: "29 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.650.000",
+        price: "Rp 3.300.000",
+        status: "Pre-Order",
+        statusClass: "status-po"
+      },
+      {
+        img: "images/Butterfly_sorceress_figure_catal…_7e8cc89b.jpg",
+        name: "Butterfly Sorceress — Illusion Wing",
+        game: "Wuthering Waves",
+        edition: "First Batch",
+        maker: "Kuro Games × APEX",
+        rating: "4.9 (118)",
+        scale: "1/7 Scale",
+        height: "26 cm",
+        material: "PVC & ABS",
+        oldPrice: "",
+        price: "Rp 2.750.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Celestial_fox_spirit_figurine_ca…_f40147e9.jpg",
+        name: "Celestial Fox Spirit — Shrine Maiden",
+        game: "Genshin Impact",
+        edition: "Limited Ed.",
+        maker: "miHoYo × Good Smile",
+        rating: "5.0 (245)",
+        scale: "1/7 Scale",
+        height: "28 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.800.000",
+        price: "Rp 3.450.000",
+        status: "Stok Terbatas",
+        statusClass: "status-limited"
+      },
+      {
+        img: "images/Crane_sage_figurine_catalog_photo_11694017.jpg",
+        name: "Cloud Retainer — Crane Sage Ver.",
+        game: "Genshin Impact",
+        edition: "Liyue Series",
+        maker: "miHoYo × APEX-TOYS",
+        rating: "4.9 (174)",
+        scale: "1/7 Scale",
+        height: "31 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.950.000",
+        price: "Rp 3.600.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Cyber-Wuxia_warrior_figurine_cat…_1c229793.jpg",
+        name: "Cyber-Wuxia Ronin — Neon Shadow",
+        game: "Naraka: Bladepoint",
+        edition: "Cyber Series",
+        maker: "24 Entertainment",
+        rating: "4.8 (88)",
+        scale: "1/6 Scale",
+        height: "32 cm",
+        material: "Resin & PU",
+        oldPrice: "Rp 4.300.000",
+        price: "Rp 3.900.000",
+        status: "Pre-Order",
+        statusClass: "status-po"
+      },
+      {
+        img: "images/Cyber-Wuxia_warrior_figurine_cat…_bc69608a.jpg",
+        name: "Cyber-Wuxia Blade — Overdrive Ver.",
+        game: "Arknights",
+        edition: "Collector Ver.",
+        maker: "Hypergryph × Ribose",
+        rating: "4.9 (112)",
+        scale: "1/7 Scale",
+        height: "28 cm",
+        material: "PVC & ABS",
+        oldPrice: "",
+        price: "Rp 3.100.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Dancer_figurine_holding_umbrella_537882f8.jpg",
+        name: "Silk Umbrella Dancer — Jiangnan Rain",
+        game: "Justice Online",
+        edition: "Myethos Art",
+        maker: "NetEase × Myethos",
+        rating: "5.0 (156)",
+        scale: "1/7 Scale",
+        height: "27 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.250.000",
+        price: "Rp 2.950.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Demon_king_figurine_in_armor_19f61cad.jpg",
+        name: "Demon King — Obsidian Armor",
+        game: "Black Myth: Wukong",
+        edition: "Limited 300",
+        maker: "Game Science Studio",
+        rating: "5.0 (290)",
+        scale: "1/6 Scale",
+        height: "37 cm",
+        material: "Polystone",
+        oldPrice: "Rp 5.600.000",
+        price: "Rp 4.950.000",
+        status: "Stok Terbatas",
+        statusClass: "status-limited"
+      },
+      {
+        img: "images/Dragon_prince_figurine_on_stand_20ce971a.jpg",
+        name: "Dragon Prince — Celestial Sovereign",
+        game: "Honkai: Star Rail",
+        edition: "Exclusive",
+        maker: "miHoYo × APEX-TOYS",
+        rating: "5.0 (315)",
+        scale: "1/6 Scale",
+        height: "35 cm",
+        material: "Polystone & PVC",
+        oldPrice: "Rp 5.400.000",
+        price: "Rp 4.850.000",
+        status: "Stok Terbatas",
+        statusClass: "status-limited"
+      },
+      {
+        img: "images/Fantasy_assassin_holding_twin_da…_3b03414e.jpg",
+        name: "Shadow Assassin — Twin Daggers",
+        game: "Naraka: Bladepoint",
+        edition: "Deluxe Ver.",
+        maker: "24 Entertainment",
+        rating: "4.8 (104)",
+        scale: "1/7 Scale",
+        height: "26 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 2.950.000",
+        price: "Rp 2.650.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Figurine_carrying_traditional_la…_adfcb278.jpg",
+        name: "Lantern Maiden — Mid-Autumn Festival",
+        game: "Genshin Impact",
+        edition: "Festival Ver.",
+        maker: "miHoYo Official",
+        rating: "4.9 (149)",
+        scale: "1/7 Scale",
+        height: "25 cm",
+        material: "PVC & ABS",
+        oldPrice: "",
+        price: "Rp 2.550.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Figurine_in_martial_arts_stance_72787b9f.jpg",
+        name: "Wudang Disciple — Martial Stance",
+        game: "Black Myth: Wukong",
+        edition: "Action Pose",
+        maker: "Game Science Studio",
+        rating: "4.8 (82)",
+        scale: "1/7 Scale",
+        height: "27 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 2.850.000",
+        price: "Rp 2.600.000",
+        status: "Pre-Order",
+        statusClass: "status-po"
+      },
+      {
+        img: "images/Figurine_of_Guqin_musician_bf5a7a9e.jpg",
+        name: "Guqin Virtuoso — Jade Strings",
+        game: "Honor of Kings",
+        edition: "Myethos Art",
+        maker: "Tencent × Myethos",
+        rating: "5.0 (198)",
+        scale: "1/7 Scale",
+        height: "24 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.300.000",
+        price: "Rp 2.980.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Figurine_of_Taoist_alchemist_bb9b1267.jpg",
+        name: "Taoist Alchemist — Immortal Gourd",
+        game: "Black Myth: Wukong",
+        edition: "Xianxia Ver.",
+        maker: "Ribose Studio",
+        rating: "4.9 (91)",
+        scale: "1/7 Scale",
+        height: "29 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.100.000",
+        price: "Rp 2.800.000",
+        status: "Pre-Order",
+        statusClass: "status-po"
+      },
+      {
+        img: "images/Figurine_of_thunder_deity_e60cf36f.jpg",
+        name: "Thunder Deity — Heavenly Wrath",
+        game: "Genshin Impact",
+        edition: "Electro Ver.",
+        maker: "miHoYo × APEX-TOYS",
+        rating: "5.0 (264)",
+        scale: "1/7 Scale",
+        height: "31 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 4.100.000",
+        price: "Rp 3.750.000",
+        status: "Stok Terbatas",
+        statusClass: "status-limited"
+      },
+      {
+        img: "images/Figurine_pulling_traditional_bow_2afec685.jpg",
+        name: "Imperial Archer — Dragon Bow",
+        game: "Naraka: Bladepoint",
+        edition: "Standard Ver.",
+        maker: "24 Entertainment",
+        rating: "4.8 (77)",
+        scale: "1/7 Scale",
+        height: "28 cm",
+        material: "PVC & ABS",
+        oldPrice: "",
+        price: "Rp 2.650.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/General_riding_mechanical_tiger_9a29da3e.jpg",
+        name: "Sky General & Mechanical White Tiger",
+        game: "Honkai: Star Rail",
+        edition: "Diorama Set",
+        maker: "miHoYo × APEX-TOYS",
+        rating: "5.0 (230)",
+        scale: "1/6 Scale",
+        height: "34 cm",
+        material: "Resin & PVC",
+        oldPrice: "Rp 5.900.000",
+        price: "Rp 5.350.000",
+        status: "Stok Terbatas",
+        statusClass: "status-limited"
+      },
+      {
+        img: "images/Mage_wielding_jade_talisman_732d7f92.jpg",
+        name: "Jade Talisman Mage — Mystic Seal",
+        game: "Wuthering Waves",
+        edition: "First Batch",
+        maker: "Kuro Games Official",
+        rating: "4.9 (115)",
+        scale: "1/7 Scale",
+        height: "27 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.050.000",
+        price: "Rp 2.790.000",
+        status: "Pre-Order",
+        statusClass: "status-po"
+      },
+      {
+        img: "images/Martial_artist_figure_catalog_photo_1e372c2c.jpg",
+        name: "Iron Fist Martial Artist — Tournament",
+        game: "Arknights",
+        edition: "Official Ver.",
+        maker: "Hypergryph × Good Smile",
+        rating: "4.8 (108)",
+        scale: "1/7 Scale",
+        height: "26 cm",
+        material: "PVC & ABS",
+        oldPrice: "",
+        price: "Rp 2.490.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Martial_artist_figurine_on_stand_e8a8a15b.jpg",
+        name: "Grandmaster Kungfu — Dragon Stand",
+        game: "Black Myth: Wukong",
+        edition: "Collector Ver.",
+        maker: "Game Science Studio",
+        rating: "4.9 (139)",
+        scale: "1/7 Scale",
+        height: "28 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.200.000",
+        price: "Rp 2.890.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Moon_goddess_holding_jade_rabbit_a989cd59.jpg",
+        name: "Chang'e Moon Goddess & Jade Rabbit",
+        game: "Honor of Kings",
+        edition: "Lunar Special",
+        maker: "Tencent × Myethos",
+        rating: "5.0 (275)",
+        scale: "1/7 Scale",
+        height: "29 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.600.000",
+        price: "Rp 3.250.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Phoenix_deity_figure_catalog_photo_65065838.jpg",
+        name: "Vermilion Phoenix Deity — Flame Wing",
+        game: "Honkai: Star Rail",
+        edition: "Deluxe Base",
+        maker: "miHoYo × APEX-TOYS",
+        rating: "5.0 (204)",
+        scale: "1/7 Scale",
+        height: "32 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 4.250.000",
+        price: "Rp 3.890.000",
+        status: "Pre-Order",
+        statusClass: "status-po"
+      },
+      {
+        img: "images/Phoenix_figurine_studio_turntabl…_51b7ec16.jpg",
+        name: "Phoenix Empress — Golden Plume",
+        game: "Honor of Kings",
+        edition: "Studio Ed.",
+        maker: "Tencent × Ribose",
+        rating: "4.9 (147)",
+        scale: "1/7 Scale",
+        height: "30 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.500.000",
+        price: "Rp 3.150.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Scholar_warrior_figurine_with_fan_2f09940d.jpg",
+        name: "Scholar Strategist — Feather Fan",
+        game: "Wuthering Waves",
+        edition: "Official Ver.",
+        maker: "Kuro Games × APEX",
+        rating: "4.8 (92)",
+        scale: "1/7 Scale",
+        height: "27 cm",
+        material: "PVC & ABS",
+        oldPrice: "",
+        price: "Rp 2.550.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Swordswoman_figurine_holding_glo…_a36d45c5.jpg",
+        name: "Frost Swordswoman — Glowing Blade",
+        game: "Honkai: Star Rail",
+        edition: "LED Base",
+        maker: "miHoYo Official",
+        rating: "5.0 (258)",
+        scale: "1/7 Scale",
+        height: "29 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.850.000",
+        price: "Rp 3.490.000",
+        status: "Pre-Order",
+        statusClass: "status-po"
+      },
+      {
+        img: "images/Water_nymph_figurine_catalog_photo_5e152d64.jpg",
+        name: "Hydro Nymph — Lotus Pond Ver.",
+        game: "Genshin Impact",
+        edition: "Fontaine Art",
+        maker: "miHoYo × Good Smile",
+        rating: "4.9 (188)",
+        scale: "1/7 Scale",
+        height: "26 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.150.000",
+        price: "Rp 2.850.000",
+        status: "Ready Stock",
+        statusClass: "status-ready"
+      },
+      {
+        img: "images/Water_nymph_figurine_catalog_photo_b8859fb5.jpg",
+        name: "Oceanid Spirit — Tidal Wave Ver.",
+        game: "Wuthering Waves",
+        edition: "Collector Ver.",
+        maker: "Kuro Games × Myethos",
+        rating: "4.9 (163)",
+        scale: "1/7 Scale",
+        height: "28 cm",
+        material: "PVC & ABS",
+        oldPrice: "Rp 3.400.000",
+        price: "Rp 3.090.000",
+        status: "Pre-Order",
+        statusClass: "status-po"
+      }
+    ];
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalog-grid");
+      const countEl = document.getElementById("catalog-count");
+      if (!grid) return;
+
+      countEl.textContent = `${catalogItems.length} Produk Tersedia`;
+
+      grid.innerHTML = catalogItems
+        .map((item) => {
+          const oldPriceMarkup = item.oldPrice
+            ? `<span class="price-old-sm">${item.oldPrice}</span>`
+            : "";
+
+          return `
+            <article class="product-card">
+              <div class="product-stage">
+                <div class="stage-top-bar">
+                  <span class="game-badge">${item.game}</span>
+                  <span class="edition-badge">${item.edition}</span>
+                </div>
+                <img src="${item.img}" alt="${item.name}">
+              </div>
+
+              <div class="product-body">
+                <div class="product-maker-row">
+                  <span>${item.maker}</span>
+                  <span class="rating-text">★ ${item.rating}</span>
+                </div>
+                <h3 class="product-name">${item.name}</h3>
+                <div class="product-specs">
+                  <span class="spec-pill">${item.scale}</span>
+                  <span class="spec-pill">${item.height}</span>
+                  <span class="spec-pill">${item.material}</span>
+                </div>
+
+                <div class="product-bottom">
+                  <div>
+                    ${oldPriceMarkup}
+                    <span class="price-main-sm">${item.price}</span>
+                  </div>
+                  <span class="status-pill ${item.statusClass}">${item.status}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", renderCatalog);
+  </script>
+</body>
+</html>
