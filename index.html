@@ -25,6 +25,7 @@
       --gold: #d4af37;
       --gold-light: #f3d778;
       --crimson: #c83e3b;
+      --success: #2ea06b;
     }
 
     body {
@@ -33,6 +34,13 @@
       color: var(--text-main);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
     }
 
     .container {
@@ -40,6 +48,10 @@
       max-width: 1240px;
       margin: 0 auto;
       padding: 0 22px;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     /* Top Announcement Bar */
@@ -66,16 +78,20 @@
 
     /* Header */
     .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       background-color: rgba(11, 13, 18, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 0;
+      padding: 14px 0;
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -83,6 +99,20 @@
       display: flex;
       align-items: center;
       gap: 13px;
+      cursor: pointer;
+    }
+	
+	.brand-logo {
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+      display: block;
     }
 
     .brand-name {
@@ -107,16 +137,39 @@
 
     .nav-item {
       font-size: 0.84rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-muted);
-      padding: 6px 12px;
+      padding: 7px 14px;
       border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+      color: var(--text-main);
+      background-color: rgba(255, 255, 255, 0.04);
     }
 
     .nav-item.active {
       color: var(--gold-light);
-      background-color: rgba(212, 175, 55, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      background-color: rgba(212, 175, 55, 0.12);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .nav-cart-badge {
+      background-color: var(--crimson);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
     }
 
     .header-actions {
@@ -132,10 +185,19 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
-      min-width: 195px;
+      min-width: 210px;
+    }
+
+    .search-box-visual input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      width: 100%;
     }
 
     .icon-badge-box {
@@ -149,6 +211,12 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .icon-badge-box:hover {
+      border-color: var(--gold);
     }
 
     .badge-count {
@@ -167,7 +235,7 @@
       justify-content: center;
     }
 
-    /* Hero Section (Tanpa Gambar) */
+    /* Hero Section — Showcase Carousel & Gacha Randomizer */
     .hero-section {
       padding: 30px 0 22px;
     }
@@ -175,33 +243,47 @@
     .hero-banner {
       position: relative;
       overflow: hidden;
-      background: radial-gradient(circle at 85% 40%, #2a1a1d 0%, #161822 52%, #11131b 100%);
+      background: radial-gradient(circle at 80% 25%, #241b24 0%, #161822 55%, #11131b 100%);
       border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      padding: 38px 44px;
+      border-radius: 22px;
+      padding: 32px 34px 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     .hero-pattern {
       position: absolute;
       inset: 0;
-      opacity: 0.06;
+      opacity: 0.05;
       background-image: radial-gradient(#d4af37 1px, transparent 1px);
       background-size: 22px 22px;
       pointer-events: none;
     }
 
-    .hero-content {
+    .showcase-top-bar {
       position: relative;
-      z-index: 1;
-      max-width: 820px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 46px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .hero-eyebrow {
+    .showcase-prompt-wrap {
       display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-width: 650px;
+    }
+
+    .showcase-eyebrow {
+      display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
     }
 
     .tag-crimson {
@@ -224,102 +306,247 @@
       letter-spacing: 0.8px;
       padding: 4px 10px;
       border-radius: 6px;
+      width: fit-content;
     }
 
-    .hero-title {
+    .showcase-headline {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.35rem;
-      line-height: 1.18;
-      margin-bottom: 8px;
+      font-size: 1.75rem;
+      line-height: 1.22;
+      color: var(--text-main);
     }
 
-    .hero-title span {
+    .showcase-headline span {
       color: var(--gold);
     }
 
-    .hero-subtitle {
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: #e4e7ec;
-      margin-bottom: 12px;
-    }
-
-    .hero-desc {
-      font-size: 0.94rem;
+    .showcase-lead {
+      font-size: 0.9rem;
       color: var(--text-muted);
-      max-width: 680px;
-      margin-bottom: 22px;
+      line-height: 1.5;
     }
 
-    .hero-specs-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .spec-box {
-      background-color: rgba(11, 13, 18, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .spec-k {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .spec-v {
-      font-size: 0.86rem;
+    .showcase-prompt-text {
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text-main);
       margin-top: 2px;
     }
 
-    .hero-price-area {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .showcase-prompt-text strong {
+      color: var(--gold-light);
     }
 
-    .price-now-row {
+    .gacha-voucher-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      background: linear-gradient(135deg, rgba(46, 160, 107, 0.16), rgba(212, 175, 55, 0.12));
+      border: 1px dashed rgba(243, 215, 120, 0.55);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      width: fit-content;
+    }
+
+    .gacha-voucher-code {
+      background-color: rgba(11, 13, 18, 0.85);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .showcase-top-btns {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .showcase-btn-row {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
-    .price-now {
-      font-size: 1.45rem;
+    .showcase-limit-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .showcase-cards-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding-top: 12px;
+    }
+
+    .sc-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 0 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 270px;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, outline 0.2s ease;
+    }
+
+    .sc-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.62);
+    }
+
+    .sc-card.sc-theme-0 {
+      background: linear-gradient(160deg, #b82937 0%, #861823 100%);
+    }
+
+    .sc-card.sc-theme-1 {
+      background: linear-gradient(160deg, #1b75d2 0%, #104e94 100%);
+    }
+
+    .sc-card.sc-theme-2 {
+      background: linear-gradient(160deg, #4b382d 0%, #2a1e18 100%);
+    }
+
+    .sc-card.sc-theme-3 {
+      background: linear-gradient(160deg, #5d4f7b 0%, #3a3052 100%);
+    }
+
+    .sc-card.sc-picked {
+      outline: 3px solid var(--gold-light);
+      box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.2), 0 22px 44px rgba(0, 0, 0, 0.68);
+    }
+
+    .sc-card.sc-rolling {
+      opacity: 0.72;
+      transform: scale(0.97);
+    }
+
+    .sc-picked-badge {
+      position: absolute;
+      top: -12px;
+      right: 14px;
+      z-index: 4;
+      background: linear-gradient(135deg, #f3d778 0%, #d4af37 100%);
+      color: #0b0d12;
+      font-size: 0.66rem;
       font-weight: 800;
-      color: var(--gold);
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
     }
 
-    .discount-pill {
-      background-color: var(--crimson);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 5px;
+    .sc-img-pop {
+      margin-top: -36px;
+      margin-bottom: 14px;
+      height: 196px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #0e1016;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .hero-static-cta {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.05));
-      border: 1px solid var(--border-gold);
-      color: var(--gold-light);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.82rem;
+    .sc-img-pop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .sc-card:hover .sc-img-pop img {
+      transform: scale(1.05);
+    }
+
+    .sc-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.28;
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .sc-card-sub {
+      font-size: 0.76rem;
       font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .sc-card-sub span {
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .showcase-bottom-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .showcase-bottom-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .showcase-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .showcase-arrow-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .showcase-arrow-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      background-color: rgba(212, 175, 55, 0.08);
     }
 
     /* Franchise Strip */
@@ -395,6 +622,7 @@
     .section-meta-info {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .meta-badge {
@@ -422,6 +650,12 @@
       display: flex;
       flex-direction: column;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-gold);
     }
 
     .product-stage {
@@ -430,6 +664,7 @@
       background-color: #0e1016;
       border-bottom: 1px solid var(--border);
       overflow: hidden;
+      cursor: pointer;
     }
 
     .product-stage img {
@@ -438,6 +673,11 @@
       object-fit: cover;
       object-position: center top;
       display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .product-stage:hover img {
+      transform: scale(1.04);
     }
 
     .product-stage::after {
@@ -533,6 +773,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 10px;
+      margin-bottom: 14px;
     }
 
     .price-old-sm {
@@ -574,6 +815,642 @@
       background-color: rgba(200, 62, 59, 0.18);
       color: #ff8582;
       border: 1px solid rgba(200, 62, 59, 0.45);
+    }
+
+    /* Overlay Product Detail */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(7, 9, 13, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-y: auto;
+    }
+
+    .detail-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, #1b202e 0%, #131722 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 18px 22px 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      animation: detailPop 0.2s ease-out;
+      margin: auto;
+    }
+
+    @keyframes detailPop {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .detail-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: rgba(11, 13, 18, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .detail-close:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .detail-media-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 16px;
+    }
+
+    .detail-img-frame {
+      width: 220px;
+      height: 245px;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: #0e1016;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .detail-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .detail-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: rgba(11, 13, 18, 0.85);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .detail-nav-btn:hover {
+      border-color: var(--gold);
+      background-color: rgba(212, 175, 55, 0.16);
+    }
+
+    .detail-nav-prev {
+      left: 0;
+    }
+
+    .detail-nav-next {
+      right: 0;
+    }
+
+    .detail-header-tags {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .detail-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.24rem;
+      line-height: 1.28;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    .detail-breakdown {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+    }
+
+    .detail-row-k {
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .detail-row-v {
+      color: var(--text-main);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .detail-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .detail-price-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .detail-price-val {
+      text-align: right;
+    }
+
+    .detail-price-old {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-right: 6px;
+    }
+
+    .detail-price-now {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Tombol Umum & Tambah ke Keranjang */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37 0%, #b88f1d 100%);
+      color: #0b0d12;
+      border-color: rgba(243, 215, 120, 0.5);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #f3d778 0%, #d4af37 100%);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #2ea06b 0%, #228255 100%);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-danger-outline {
+      background-color: rgba(200, 62, 59, 0.12);
+      color: #ff8a87;
+      border-color: rgba(200, 62, 59, 0.35);
+      padding: 6px 10px;
+      font-size: 0.76rem;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: rgba(200, 62, 59, 0.25);
+    }
+
+    /* Halaman Keranjang, QRIS, & Riwayat */
+    .page-section {
+      padding: 36px 0 60px;
+    }
+
+    .page-top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .panel-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-img {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-game {
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .cart-item-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 2px 0 4px;
+    }
+
+    .cart-item-price {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .cart-item-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      background-color: rgba(212, 175, 55, 0.15);
+      color: var(--gold-light);
+    }
+
+    .qty-val {
+      min-width: 30px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .cart-subtotal {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .voucher-hint-box {
+      background-color: rgba(212, 175, 55, 0.08);
+      border: 1px dashed rgba(212, 175, 55, 0.4);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+      padding-top: 12px;
+      margin-top: 12px;
+      margin-bottom: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+    }
+
+    .empty-state h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    /* QRIS Payment Box */
+    .qris-wrapper {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .qris-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .qris-header-badge {
+      display: inline-block;
+      background-color: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .qris-amount {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 6px 0 16px;
+    }
+
+    .qris-box {
+      background-color: #ffffff;
+      color: #111827;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 300px;
+      margin: 0 auto 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .qris-merchant {
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.6px;
+      margin-bottom: 2px;
+    }
+
+    .qris-nmid {
+      font-size: 0.7rem;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .qris-svg {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .qris-wallets {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .qris-wallets span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .qris-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .payment-success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: rgba(46, 160, 107, 0.18);
+      border: 2px solid #5ce0a0;
+      color: #5ce0a0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    /* History Card */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .history-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-items {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .history-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      background: linear-gradient(135deg, #1b1f2c 0%, #12151e 100%);
+      border: 1px solid var(--gold);
+      color: var(--text-main);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
     }
 
     /* Studio Banner */
@@ -747,13 +1624,23 @@
 
     @media (max-width: 880px) {
       .hero-banner {
-        padding: 28px 24px;
+        padding: 24px 20px 20px;
       }
-      .hero-specs-grid {
+      .showcase-top-btns {
+        align-items: flex-start;
+      }
+      .showcase-btn-row {
+        justify-content: flex-start;
+      }
+      .showcase-cards-grid {
         grid-template-columns: repeat(2, 1fr);
+        row-gap: 44px;
       }
       .catalog-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .cart-layout {
+        grid-template-columns: 1fr;
       }
       .trust-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -761,13 +1648,54 @@
       .footer-grid {
         grid-template-columns: 1fr 1fr;
       }
-      .nav-links,
       .search-box-visual {
         display: none;
       }
     }
 
-    @media (max-width: 560px) {
+@media (max-width: 560px) {
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .container {
+        padding: 0 16px;
+		
+	  .brand {
+        gap: 10px;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .brand-logo img {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+      }
+	  
+      }
+      .brand-name {
+        font-size: 1.08rem;
+        letter-spacing: 1px;
+      }
+      .brand-tagline {
+        font-size: 0.7rem;
+      }
+      .nav-links {
+        width: 100%;
+        gap: 4px;
+      }
+      .nav-item {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+      }
+      .hero-banner {
+        padding: 20px 16px;
+      }
+      .showcase-headline {
+        font-size: 1.38rem;
+      }
+      .showcase-cards-grid,
       .catalog-grid,
       .franchise-grid,
       .trust-grid,
@@ -775,6 +1703,133 @@
       .studio-logos {
         grid-template-columns: 1fr;
       }
+      .showcase-cards-grid > *,
+      .catalog-grid > *,
+      .franchise-grid > *,
+      .trust-grid > *,
+      .footer-grid > *,
+      .cart-layout > * {
+        min-width: 0;
+      }
+      .showcase-cards-grid {
+        row-gap: 48px;
+      }
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .cart-item-controls {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .detail-img-frame {
+        width: 190px;
+        height: 215px;
+      }
+    }
+
+    /* ===== iPhone 16 Pro Max Preview Mode (440 x 956) ===== */
+    @media (min-width: 561px) {
+      html.phone-view {
+        background: #07080c;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+      }
+      html.phone-view body {
+        width: 440px;
+        max-width: 100%;
+        height: 956px;
+        max-height: calc(100vh - 32px);
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        border: 1px solid #252a38;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+        scrollbar-width: thin;
+      }
+    }
+
+    html.phone-view .container {
+      padding: 0 16px;
+    }
+	html.phone-view .brand {
+      gap: 10px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    html.phone-view .brand-logo img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+    }
+    html.phone-view .brand-name {
+      font-size: 1.08rem;
+      letter-spacing: 1px;
+    }
+    html.phone-view .brand-tagline {
+      font-size: 0.7rem;
+    }
+    html.phone-view .nav-links {
+      width: 100%;
+      gap: 4px;
+    }
+    html.phone-view .nav-item {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+    html.phone-view .hero-banner {
+      padding: 20px 16px;
+    }
+    html.phone-view .showcase-headline {
+      font-size: 1.38rem;
+    }
+    html.phone-view .showcase-top-btns {
+      align-items: flex-start;
+    }
+    html.phone-view .showcase-btn-row {
+      justify-content: flex-start;
+    }
+    html.phone-view .search-box-visual {
+      display: none;
+    }
+    html.phone-view .showcase-cards-grid,
+    html.phone-view .catalog-grid,
+    html.phone-view .franchise-grid,
+    html.phone-view .trust-grid,
+    html.phone-view .footer-grid,
+    html.phone-view .studio-logos,
+    html.phone-view .cart-layout {
+      grid-template-columns: 1fr;
+    }
+    html.phone-view .showcase-cards-grid > *,
+    html.phone-view .catalog-grid > *,
+    html.phone-view .franchise-grid > *,
+    html.phone-view .trust-grid > *,
+    html.phone-view .footer-grid > *,
+    html.phone-view .cart-layout > * {
+      min-width: 0;
+    }
+    html.phone-view .showcase-cards-grid {
+      row-gap: 48px;
+    }
+    html.phone-view .cart-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    html.phone-view .cart-item-controls {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+    html.phone-view .detail-img-frame {
+      width: 190px;
+      height: 215px;
     }
   </style>
 </head>
@@ -784,20 +1839,16 @@
   <div class="top-bar">
     <div class="container top-bar-inner">
       <span>✦ GRATIS PACKING KAYU &amp; ASURANSI PENGIRIMAN KE SELURUH INDONESIA</span>
-      <span class="top-bar-right">100% PRODUK BERLISENSI RESMI • KATALOG EDISI 2025</span>
+      <span class="top-bar-right">100% PRODUK BERLISENSI RESMI • PEMBAYARAN QRIS INSTAN</span>
     </div>
   </div>
 
-  <!-- Main Header / Navbar (Tampilan Statis) -->
+  <!-- Main Header / Navbar -->
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 44 44" width="42" height="42" fill="none">
-            <rect x="2" y="2" width="40" height="40" rx="10" fill="#1a1518" stroke="#d4af37" stroke-width="1.8"/>
-            <path d="M13 30V14L22 23L31 14V30" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M18 11L22 7L26 11" stroke="#c83e3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+      <div class="brand" id="brand-home">
+        <div class="brand-logo">
+          <img src="images/naga.jpeg" alt="Naga Collectibles Logo">
         </div>
         <div>
           <h1 class="brand-name">NAGA COLLECTIBLES</h1>
@@ -805,224 +1856,283 @@
         </div>
       </div>
 
-      <!-- Menu Navigasi Visual (Non-Interaktif) -->
-      <nav class="nav-links" aria-label="Kategori Katalog">
-        <span class="nav-item active">Semua Koleksi</span>
-        <span class="nav-item">Scale 1/6 &amp; 1/7</span>
-        <span class="nav-item">Resin Statue</span>
-        <span class="nav-item">Pre-Order</span>
-        <span class="nav-item">Limited Edition</span>
+      <!-- Menu Navigasi Interaktif -->
+      <nav class="nav-links" aria-label="Navigasi Toko">
+        <button type="button" class="nav-item active" data-view="katalog">Katalog</button>
+        <button type="button" class="nav-item" data-view="cart">
+          Keranjang <span class="nav-cart-badge" id="nav-cart-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="history">Riwayat Transaksi</button>
       </nav>
 
-      <!-- Visual Search & Cart Badge (Non-Interaktif) -->
-      <div class="header-actions" aria-hidden="true">
+      <!-- Search & Cart Icon -->
+      <div class="header-actions">
         <div class="search-box-visual">
           <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="9" cy="9" r="6"/>
-            <path d="M14 14L18 18" stroke-linecap="round"/>
+            <circle cx="9" cy="9" r="6"></circle>
+            <path d="M14 14L18 18" stroke-linecap="round"></path>
           </svg>
-          <span>Cari karakter / game...</span>
+          <input type="text" id="search-input" placeholder="Cari karakter / game...">
         </div>
-        <div class="icon-badge-box">
+        <button type="button" class="icon-badge-box" id="header-cart-btn" title="Buka Keranjang">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M6 6h15l-1.5 9h-12z"/>
-            <circle cx="9" cy="20" r="1.5"/>
-            <circle cx="18" cy="20" r="1.5"/>
-            <path d="M6 6L5 3H2"/>
+            <path d="M6 6h15l-1.5 9h-12z"></path>
+            <circle cx="9" cy="20" r="1.5"></circle>
+            <circle cx="18" cy="20" r="1.5"></circle>
+            <path d="M6 6L5 3H2"></path>
           </svg>
-          <span class="badge-count">0</span>
-        </div>
+          <span class="badge-count" id="header-cart-count">0</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Banner Showcase (Tanpa Gambar) -->
-    <section class="hero-section">
-      <div class="container">
-        <div class="hero-banner">
-          <div class="hero-pattern" aria-hidden="true"></div>
+    <!-- ==================== VIEW 1: KATALOG ==================== -->
+    <div id="view-katalog">
+      <!-- Hero Banner Showcase & Gacha Randomizer -->
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-banner">
+            <div class="hero-pattern" aria-hidden="true"></div>
 
-          <div class="hero-content">
-            <div class="hero-eyebrow">
-              <span class="tag-crimson">KATALOG RESMI 2025</span>
-              <span class="tag-gold">LISENSI ORIGINAL TIONGKOK</span>
-            </div>
-            <h2 class="hero-title">Galeri Kolektor<br><span>Figurine &amp; Statue Game China</span></h2>
-            <p class="hero-subtitle">Koleksi Terkurasi Scale 1/6, 1/7, dan Resin Statue Premium</p>
-            <p class="hero-desc">
-              Temukan 30 koleksi figurine karakter ikonik dari game populer Tiongkok dengan kualitas pahatan detail,
-              pewarnaan presisi tingkat museum, dan jaminan keaslian resmi langsung dari pabrikan.
-            </p>
-
-            <div class="hero-specs-grid">
-              <div class="spec-box">
-                <span class="spec-k">Total Katalog</span>
-                <span class="spec-v">30 Produk</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-k">Skala Tersedia</span>
-                <span class="spec-v">1/6 &amp; 1/7 Scale</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-k">Material</span>
-                <span class="spec-v">PVC, ABS &amp; Resin</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-k">Pengiriman</span>
-                <span class="spec-v">Packing Kayu Aman</span>
-              </div>
-            </div>
-
-            <div class="hero-price-area">
-              <div class="price-stack">
-                <div class="price-now-row">
-                  <span class="price-now">Mulai Rp 2.450.000</span>
-                  <span class="discount-pill">READY &amp; PRE-ORDER</span>
+            <div class="showcase-top-bar">
+              <div class="showcase-prompt-wrap">
+                <div class="showcase-eyebrow">
+                  <span class="tag-crimson">GACHA KOLEKTOR • 1× PER KUNJUNGAN</span>
+                  <span class="tag-gold">BONUS VOUCHER DISKON HINGGA 20%</span>
                 </div>
+                <h2 class="showcase-headline">Uji Keberuntunganmu, <span>Raih Figurine &amp; Voucher Spesial!</span></h2>
+                <p class="showcase-lead">
+                  Bingung memilih dari 30 koleksi premium kami? Putar gacha keberuntunganmu satu kali sekarang untuk menentukan figurine takdirmu sekaligus membuka voucher diskon eksklusif langsung di keranjang.
+                </p>
+                <p class="showcase-prompt-text" id="random-result-text">
+                  Tekan tombol di sebelah untuk melihat figurine acak &amp; voucher diskon yang kamu menangkan!
+                </p>
+                <div class="gacha-voucher-pill hidden" id="gacha-voucher-box"></div>
               </div>
-              <div class="hero-static-cta">
-                <span>100% Original • Garansi Pengiriman</span>
+
+              <div class="showcase-top-btns">
+                <div class="showcase-btn-row">
+                  <button type="button" class="btn btn-primary" id="btn-randomize-hero">
+                    ✦ Putar Gacha Figurine (1×)
+                  </button>
+                  <button type="button" class="btn btn-secondary hidden" id="btn-picked-add">
+                    + Klaim &amp; Tambah ke Keranjang
+                  </button>
+                </div>
+                <span class="showcase-limit-note" id="gacha-limit-note">
+                  Kesempatan tersisa: 1× selama kunjungan ini
+                </span>
+              </div>
+            </div>
+
+            <div class="showcase-cards-grid" id="showcase-cards-grid"></div>
+
+            <div class="showcase-bottom-bar">
+              <div class="showcase-bottom-info" id="showcase-bottom-info">
+                <span>Menampilkan 4 dari 30 koleksi unggulan • Klik kartu untuk lihat detail</span>
+              </div>
+              <div class="showcase-nav-controls">
+                <button type="button" class="showcase-arrow-btn" id="showcase-prev-btn">‹ Prev</button>
+                <button type="button" class="showcase-arrow-btn" id="showcase-next-btn">Next ›</button>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Strip Franchise Game Populer -->
-    <section class="franchise-section">
-      <div class="container">
-        <div class="franchise-grid">
-          <div class="franchise-pill">
-            <span class="f-dot" style="background:#d4af37"></span>
-            <div>
-              <strong>Genshin Impact</strong>
-              <span>6 Koleksi</span>
+      <!-- Strip Franchise Game Populer -->
+      <section class="franchise-section">
+        <div class="container">
+          <div class="franchise-grid">
+            <div class="franchise-pill">
+              <span class="f-dot" style="background:#d4af37"></span>
+              <div>
+                <strong>Genshin Impact</strong>
+                <span>6 Koleksi</span>
+              </div>
             </div>
-          </div>
-          <div class="franchise-pill">
-            <span class="f-dot" style="background:#48c9b0"></span>
-            <div>
-              <strong>Honkai: Star Rail</strong>
-              <span>5 Koleksi</span>
+            <div class="franchise-pill">
+              <span class="f-dot" style="background:#48c9b0"></span>
+              <div>
+                <strong>Honkai: Star Rail</strong>
+                <span>5 Koleksi</span>
+              </div>
             </div>
-          </div>
-          <div class="franchise-pill">
-            <span class="f-dot" style="background:#c83e3b"></span>
-            <div>
-              <strong>Black Myth: Wukong</strong>
-              <span>4 Koleksi</span>
+            <div class="franchise-pill">
+              <span class="f-dot" style="background:#c83e3b"></span>
+              <div>
+                <strong>Black Myth: Wukong</strong>
+                <span>4 Koleksi</span>
+              </div>
             </div>
-          </div>
-          <div class="franchise-pill">
-            <span class="f-dot" style="background:#7aa2f7"></span>
-            <div>
-              <strong>Wuthering Waves</strong>
-              <span>4 Koleksi</span>
+            <div class="franchise-pill">
+              <span class="f-dot" style="background:#7aa2f7"></span>
+              <div>
+                <strong>Wuthering Waves</strong>
+                <span>4 Koleksi</span>
+              </div>
             </div>
-          </div>
-          <div class="franchise-pill">
-            <span class="f-dot" style="background:#4ea8de"></span>
-            <div>
-              <strong>Honor of Kings</strong>
-              <span>4 Koleksi</span>
+            <div class="franchise-pill">
+              <span class="f-dot" style="background:#4ea8de"></span>
+              <div>
+                <strong>Honor of Kings</strong>
+                <span>4 Koleksi</span>
+              </div>
             </div>
-          </div>
-          <div class="franchise-pill">
-            <span class="f-dot" style="background:#e0565b"></span>
-            <div>
-              <strong>Naraka &amp; Arknights</strong>
-              <span>7 Koleksi</span>
+            <div class="franchise-pill">
+              <span class="f-dot" style="background:#e0565b"></span>
+              <div>
+                <strong>Naraka &amp; Arknights</strong>
+                <span>7 Koleksi</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Katalog Produk Utama -->
-    <section class="catalog-section">
+      <!-- Katalog Produk Utama -->
+      <section class="catalog-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">KATALOG KURASI KOLEKTOR</span>
+              <h2 class="section-title">Koleksi Lengkap 30 Figurine &amp; Statue</h2>
+            </div>
+            <div class="section-meta-info">
+              <span class="meta-badge" id="catalog-count">30 Produk Tersedia</span>
+              <span class="meta-badge">Urutan: Unggulan</span>
+            </div>
+          </div>
+
+          <div class="catalog-grid" id="catalog-grid"></div>
+        </div>
+      </section>
+
+      <!-- Banner Studio & Pabrikan Resmi -->
+      <section class="studio-section">
+        <div class="container studio-banner">
+          <div class="studio-text">
+            <span class="tag-gold">MITRA PABRIKAN RESMI</span>
+            <h3>Kualitas Pahatan &amp; Cat Tingkat Museum</h3>
+            <p>Setiap produk dalam katalog Naga Collectibles diproduksi oleh studio ternama asal Tiongkok dengan pengawasan kualitas ketat langsung dari pemegang lisensi game.</p>
+          </div>
+          <div class="studio-logos">
+            <div class="studio-chip">APEX-TOYS</div>
+            <div class="studio-chip">MYETHOS</div>
+            <div class="studio-chip">miHoYo OFFICIAL</div>
+            <div class="studio-chip">GAME SCIENCE</div>
+            <div class="studio-chip">GOOD SMILE SHANGHAI</div>
+            <div class="studio-chip">RIBOSE</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Keunggulan Layanan Toko -->
+      <section class="trust-section">
+        <div class="container trust-grid">
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h4>100% Original Berlisensi</h4>
+            <p>Jaminan produk asli dengan segel hologram resmi pabrikan, bukan bootleg atau recast.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
+                <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                <path d="M3 13h18"></path>
+              </svg>
+            </div>
+            <h4>Double Box &amp; Packing Kayu</h4>
+            <p>Perlindungan maksimal dengan busa pelindung sudut, bubble wrap tebal, dan peti kayu.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <h4>Update Batch Pre-Order</h4>
+            <p>Pemantauan jadwal rilis langsung dari gudang Shanghai &amp; Shenzhen hingga tiba di Indonesia.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h4>Konsultasi Kolektor</h4>
+            <p>Tim kami siap membantu informasi detail dimensi lemari pajang, bahan, dan perawatan figure.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: KERANJANG BELANJA ==================== -->
+    <section id="view-cart" class="page-section hidden">
       <div class="container">
-        <div class="section-header">
+        <div class="page-top-actions">
           <div>
-            <span class="section-kicker">KATALOG KURASI KOLEKTOR</span>
-            <h2 class="section-title">Koleksi Lengkap 30 Figurine &amp; Statue</h2>
+            <span class="section-kicker">KERANJANG KOLEKSI</span>
+            <h2 class="section-title">Keranjang Belanja Anda</h2>
           </div>
-          <div class="section-meta-info">
-            <span class="meta-badge" id="catalog-count">30 Produk Tersedia</span>
-            <span class="meta-badge">Urutan: Unggulan</span>
-          </div>
+          <button type="button" class="btn btn-secondary btn-back-catalog">
+            ← Kembali ke Katalog
+          </button>
         </div>
 
-        <div class="catalog-grid" id="catalog-grid"></div>
+        <div id="cart-content"></div>
       </div>
     </section>
 
-    <!-- Banner Studio & Pabrikan Resmi -->
-    <section class="studio-section">
-      <div class="container studio-banner">
-        <div class="studio-text">
-          <span class="tag-gold">MITRA PABRIKAN RESMI</span>
-          <h3>Kualitas Pahatan &amp; Cat Tingkat Museum</h3>
-          <p>Setiap produk dalam katalog Naga Collectibles diproduksi oleh studio ternama asal Tiongkok dengan pengawasan kualitas ketat langsung dari pemegang lisensi game.</p>
+    <!-- ==================== VIEW 3: PEMBAYARAN QRIS ==================== -->
+    <section id="view-qris" class="page-section hidden">
+      <div class="container">
+        <div class="page-top-actions">
+          <div>
+            <span class="section-kicker">SIMULASI PEMBAYARAN</span>
+            <h2 class="section-title">Pembayaran QRIS Instan</h2>
+          </div>
+          <button type="button" class="btn btn-secondary btn-back-catalog">
+            ← Kembali ke Katalog
+          </button>
         </div>
-        <div class="studio-logos">
-          <div class="studio-chip">APEX-TOYS</div>
-          <div class="studio-chip">MYETHOS</div>
-          <div class="studio-chip">miHoYo OFFICIAL</div>
-          <div class="studio-chip">GAME SCIENCE</div>
-          <div class="studio-chip">GOOD SMILE SHANGHAI</div>
-          <div class="studio-chip">RIBOSE</div>
-        </div>
+
+        <div class="qris-wrapper" id="qris-content"></div>
       </div>
     </section>
 
-    <!-- Keunggulan Layanan Toko -->
-    <section class="trust-section">
-      <div class="container trust-grid">
-        <div class="trust-card">
-          <div class="trust-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
-              <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
-              <path d="M9 12l2 2 4-4"/>
-            </svg>
+    <!-- ==================== VIEW 4: RIWAYAT TRANSAKSI ==================== -->
+    <section id="view-history" class="page-section hidden">
+      <div class="container">
+        <div class="page-top-actions">
+          <div>
+            <span class="section-kicker">ARSIP PEMESANAN</span>
+            <h2 class="section-title">Riwayat Transaksi</h2>
           </div>
-          <h4>100% Original Berlisensi</h4>
-          <p>Jaminan produk asli dengan segel hologram resmi pabrikan, bukan bootleg atau recast.</p>
+          <button type="button" class="btn btn-secondary btn-back-catalog">
+            ← Kembali ke Katalog
+          </button>
         </div>
-        <div class="trust-card">
-          <div class="trust-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
-              <rect x="3" y="7" width="18" height="14" rx="2"/>
-              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
-              <path d="M3 13h18"/>
-            </svg>
-          </div>
-          <h4>Double Box &amp; Packing Kayu</h4>
-          <p>Perlindungan maksimal dengan busa pelindung sudut, bubble wrap tebal, dan peti kayu.</p>
-        </div>
-        <div class="trust-card">
-          <div class="trust-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M12 7v5l3 3"/>
-            </svg>
-          </div>
-          <h4>Update Batch Pre-Order</h4>
-          <p>Pemantauan jadwal rilis langsung dari gudang Shanghai &amp; Shenzhen hingga tiba di Indonesia.</p>
-        </div>
-        <div class="trust-card">
-          <div class="trust-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#d4af37" stroke-width="1.8">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-          </div>
-          <h4>Konsultasi Kolektor</h4>
-          <p>Tim kami siap membantu informasi detail dimensi lemari pajang, bahan, dan perawatan figure.</p>
-        </div>
+
+        <div id="history-content"></div>
       </div>
     </section>
   </main>
+
+  <!-- Overlay Detail Produk -->
+  <div id="product-detail-overlay" class="detail-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Footer Lengkap -->
   <footer class="site-footer">
@@ -1031,12 +2141,12 @@
         <h4 class="footer-logo">NAGA COLLECTIBLES</h4>
         <p class="footer-desc">
           Destinasi utama kolektor figurine, nendoroid, dan resin statue resmi dari industri game Tiongkok.
-          Halaman ini merupakan tampilan katalog statis.
+          Dilengkapi simulasi keranjang &amp; pembayaran QRIS.
         </p>
         <div class="payment-badges">
+          <span>QRIS</span>
           <span>BCA</span>
           <span>MANDIRI</span>
-          <span>QRIS</span>
           <span>VISA / MC</span>
         </div>
       </div>
@@ -1074,515 +2184,1574 @@
     </div>
 
     <div class="container footer-bottom">
-      <p>&copy; 2025 Naga Collectibles Indonesia. Seluruh hak cipta karakter dimiliki oleh masing-masing pengembang game.</p>
+      <p>© 2025 Naga Collectibles Indonesia. Seluruh hak cipta karakter dimiliki oleh masing-masing pengembang game.</p>
     </div>
   </footer>
 
   <script>
-    // Daftar 30 gambar lokal di folder images/ (nama file persis tanpa diubah satu huruf pun)
-    const catalogItems = [
-      {
-        img: "images/Anime_figurine_of_fox_spirit_627818a1.jpg",
-        name: "Nine-Tailed Fox Spirit — Kitsune Ver.",
-        game: "Genshin Impact",
-        edition: "Collector Ver.",
-        maker: "miHoYo × APEX-TOYS",
-        rating: "4.9 (184)",
-        scale: "1/7 Scale",
-        height: "27 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.150.000",
-        price: "Rp 2.850.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Archery_princess_figure_pulling_bow_cdc821f3.jpg",
-        name: "Archery Princess — Moonlit Bow",
-        game: "Honor of Kings",
-        edition: "Myethos Art",
-        maker: "Tencent × Myethos",
-        rating: "4.9 (132)",
-        scale: "1/7 Scale",
-        height: "28 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.400.000",
-        price: "Rp 3.050.000",
-        status: "Pre-Order",
-        statusClass: "status-po"
-      },
-      {
-        img: "images/Armored_paladin_holding_massive_…_097fd1c7.jpg",
-        name: "Armored Paladin — Greatshield Ver.",
-        game: "Arknights",
-        edition: "Heavy Armor",
-        maker: "Hypergryph × APEX",
-        rating: "4.8 (96)",
-        scale: "1/7 Scale",
-        height: "30 cm",
-        material: "Polystone",
-        oldPrice: "Rp 4.200.000",
-        price: "Rp 3.850.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Armored_warrior_maiden_holding_s…_988bf65d.jpg",
-        name: "Armored Valkyrie — Crimson Blade",
-        game: "Honkai: Star Rail",
-        edition: "Deluxe Base",
-        maker: "miHoYo Official",
-        rating: "5.0 (210)",
-        scale: "1/7 Scale",
-        height: "29 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.650.000",
-        price: "Rp 3.300.000",
-        status: "Pre-Order",
-        statusClass: "status-po"
-      },
-      {
-        img: "images/Butterfly_sorceress_figure_catal…_7e8cc89b.jpg",
-        name: "Butterfly Sorceress — Illusion Wing",
-        game: "Wuthering Waves",
-        edition: "First Batch",
-        maker: "Kuro Games × APEX",
-        rating: "4.9 (118)",
-        scale: "1/7 Scale",
-        height: "26 cm",
-        material: "PVC & ABS",
-        oldPrice: "",
-        price: "Rp 2.750.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Celestial_fox_spirit_figurine_ca…_f40147e9.jpg",
-        name: "Celestial Fox Spirit — Shrine Maiden",
-        game: "Genshin Impact",
-        edition: "Limited Ed.",
-        maker: "miHoYo × Good Smile",
-        rating: "5.0 (245)",
-        scale: "1/7 Scale",
-        height: "28 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.800.000",
-        price: "Rp 3.450.000",
-        status: "Stok Terbatas",
-        statusClass: "status-limited"
-      },
-      {
-        img: "images/Crane_sage_figurine_catalog_photo_11694017.jpg",
-        name: "Cloud Retainer — Crane Sage Ver.",
-        game: "Genshin Impact",
-        edition: "Liyue Series",
-        maker: "miHoYo × APEX-TOYS",
-        rating: "4.9 (174)",
-        scale: "1/7 Scale",
-        height: "31 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.950.000",
-        price: "Rp 3.600.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Cyber-Wuxia_warrior_figurine_cat…_1c229793.jpg",
-        name: "Cyber-Wuxia Ronin — Neon Shadow",
-        game: "Naraka: Bladepoint",
-        edition: "Cyber Series",
-        maker: "24 Entertainment",
-        rating: "4.8 (88)",
-        scale: "1/6 Scale",
-        height: "32 cm",
-        material: "Resin & PU",
-        oldPrice: "Rp 4.300.000",
-        price: "Rp 3.900.000",
-        status: "Pre-Order",
-        statusClass: "status-po"
-      },
-      {
-        img: "images/Cyber-Wuxia_warrior_figurine_cat…_bc69608a.jpg",
-        name: "Cyber-Wuxia Blade — Overdrive Ver.",
-        game: "Arknights",
-        edition: "Collector Ver.",
-        maker: "Hypergryph × Ribose",
-        rating: "4.9 (112)",
-        scale: "1/7 Scale",
-        height: "28 cm",
-        material: "PVC & ABS",
-        oldPrice: "",
-        price: "Rp 3.100.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Dancer_figurine_holding_umbrella_537882f8.jpg",
-        name: "Silk Umbrella Dancer — Jiangnan Rain",
-        game: "Justice Online",
-        edition: "Myethos Art",
-        maker: "NetEase × Myethos",
-        rating: "5.0 (156)",
-        scale: "1/7 Scale",
-        height: "27 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.250.000",
-        price: "Rp 2.950.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Demon_king_figurine_in_armor_19f61cad.jpg",
-        name: "Demon King — Obsidian Armor",
-        game: "Black Myth: Wukong",
-        edition: "Limited 300",
-        maker: "Game Science Studio",
-        rating: "5.0 (290)",
-        scale: "1/6 Scale",
-        height: "37 cm",
-        material: "Polystone",
-        oldPrice: "Rp 5.600.000",
-        price: "Rp 4.950.000",
-        status: "Stok Terbatas",
-        statusClass: "status-limited"
-      },
-      {
-        img: "images/Dragon_prince_figurine_on_stand_20ce971a.jpg",
-        name: "Dragon Prince — Celestial Sovereign",
-        game: "Honkai: Star Rail",
-        edition: "Exclusive",
-        maker: "miHoYo × APEX-TOYS",
-        rating: "5.0 (315)",
-        scale: "1/6 Scale",
-        height: "35 cm",
-        material: "Polystone & PVC",
-        oldPrice: "Rp 5.400.000",
-        price: "Rp 4.850.000",
-        status: "Stok Terbatas",
-        statusClass: "status-limited"
-      },
-      {
-        img: "images/Fantasy_assassin_holding_twin_da…_3b03414e.jpg",
-        name: "Shadow Assassin — Twin Daggers",
-        game: "Naraka: Bladepoint",
-        edition: "Deluxe Ver.",
-        maker: "24 Entertainment",
-        rating: "4.8 (104)",
-        scale: "1/7 Scale",
-        height: "26 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 2.950.000",
-        price: "Rp 2.650.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Figurine_carrying_traditional_la…_adfcb278.jpg",
-        name: "Lantern Maiden — Mid-Autumn Festival",
-        game: "Genshin Impact",
-        edition: "Festival Ver.",
-        maker: "miHoYo Official",
-        rating: "4.9 (149)",
-        scale: "1/7 Scale",
-        height: "25 cm",
-        material: "PVC & ABS",
-        oldPrice: "",
-        price: "Rp 2.550.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Figurine_in_martial_arts_stance_72787b9f.jpg",
-        name: "Wudang Disciple — Martial Stance",
-        game: "Black Myth: Wukong",
-        edition: "Action Pose",
-        maker: "Game Science Studio",
-        rating: "4.8 (82)",
-        scale: "1/7 Scale",
-        height: "27 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 2.850.000",
-        price: "Rp 2.600.000",
-        status: "Pre-Order",
-        statusClass: "status-po"
-      },
-      {
-        img: "images/Figurine_of_Guqin_musician_bf5a7a9e.jpg",
-        name: "Guqin Virtuoso — Jade Strings",
-        game: "Honor of Kings",
-        edition: "Myethos Art",
-        maker: "Tencent × Myethos",
-        rating: "5.0 (198)",
-        scale: "1/7 Scale",
-        height: "24 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.300.000",
-        price: "Rp 2.980.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Figurine_of_Taoist_alchemist_bb9b1267.jpg",
-        name: "Taoist Alchemist — Immortal Gourd",
-        game: "Black Myth: Wukong",
-        edition: "Xianxia Ver.",
-        maker: "Ribose Studio",
-        rating: "4.9 (91)",
-        scale: "1/7 Scale",
-        height: "29 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.100.000",
-        price: "Rp 2.800.000",
-        status: "Pre-Order",
-        statusClass: "status-po"
-      },
-      {
-        img: "images/Figurine_of_thunder_deity_e60cf36f.jpg",
-        name: "Thunder Deity — Heavenly Wrath",
-        game: "Genshin Impact",
-        edition: "Electro Ver.",
-        maker: "miHoYo × APEX-TOYS",
-        rating: "5.0 (264)",
-        scale: "1/7 Scale",
-        height: "31 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 4.100.000",
-        price: "Rp 3.750.000",
-        status: "Stok Terbatas",
-        statusClass: "status-limited"
-      },
-      {
-        img: "images/Figurine_pulling_traditional_bow_2afec685.jpg",
-        name: "Imperial Archer — Dragon Bow",
-        game: "Naraka: Bladepoint",
-        edition: "Standard Ver.",
-        maker: "24 Entertainment",
-        rating: "4.8 (77)",
-        scale: "1/7 Scale",
-        height: "28 cm",
-        material: "PVC & ABS",
-        oldPrice: "",
-        price: "Rp 2.650.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/General_riding_mechanical_tiger_9a29da3e.jpg",
-        name: "Sky General & Mechanical White Tiger",
-        game: "Honkai: Star Rail",
-        edition: "Diorama Set",
-        maker: "miHoYo × APEX-TOYS",
-        rating: "5.0 (230)",
-        scale: "1/6 Scale",
-        height: "34 cm",
-        material: "Resin & PVC",
-        oldPrice: "Rp 5.900.000",
-        price: "Rp 5.350.000",
-        status: "Stok Terbatas",
-        statusClass: "status-limited"
-      },
-      {
-        img: "images/Mage_wielding_jade_talisman_732d7f92.jpg",
-        name: "Jade Talisman Mage — Mystic Seal",
-        game: "Wuthering Waves",
-        edition: "First Batch",
-        maker: "Kuro Games Official",
-        rating: "4.9 (115)",
-        scale: "1/7 Scale",
-        height: "27 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.050.000",
-        price: "Rp 2.790.000",
-        status: "Pre-Order",
-        statusClass: "status-po"
-      },
-      {
-        img: "images/Martial_artist_figure_catalog_photo_1e372c2c.jpg",
-        name: "Iron Fist Martial Artist — Tournament",
-        game: "Arknights",
-        edition: "Official Ver.",
-        maker: "Hypergryph × Good Smile",
-        rating: "4.8 (108)",
-        scale: "1/7 Scale",
-        height: "26 cm",
-        material: "PVC & ABS",
-        oldPrice: "",
-        price: "Rp 2.490.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Martial_artist_figurine_on_stand_e8a8a15b.jpg",
-        name: "Grandmaster Kungfu — Dragon Stand",
-        game: "Black Myth: Wukong",
-        edition: "Collector Ver.",
-        maker: "Game Science Studio",
-        rating: "4.9 (139)",
-        scale: "1/7 Scale",
-        height: "28 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.200.000",
-        price: "Rp 2.890.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Moon_goddess_holding_jade_rabbit_a989cd59.jpg",
-        name: "Chang'e Moon Goddess & Jade Rabbit",
-        game: "Honor of Kings",
-        edition: "Lunar Special",
-        maker: "Tencent × Myethos",
-        rating: "5.0 (275)",
-        scale: "1/7 Scale",
-        height: "29 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.600.000",
-        price: "Rp 3.250.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Phoenix_deity_figure_catalog_photo_65065838.jpg",
-        name: "Vermilion Phoenix Deity — Flame Wing",
-        game: "Honkai: Star Rail",
-        edition: "Deluxe Base",
-        maker: "miHoYo × APEX-TOYS",
-        rating: "5.0 (204)",
-        scale: "1/7 Scale",
-        height: "32 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 4.250.000",
-        price: "Rp 3.890.000",
-        status: "Pre-Order",
-        statusClass: "status-po"
-      },
-      {
-        img: "images/Phoenix_figurine_studio_turntabl…_51b7ec16.jpg",
-        name: "Phoenix Empress — Golden Plume",
-        game: "Honor of Kings",
-        edition: "Studio Ed.",
-        maker: "Tencent × Ribose",
-        rating: "4.9 (147)",
-        scale: "1/7 Scale",
-        height: "30 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.500.000",
-        price: "Rp 3.150.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Scholar_warrior_figurine_with_fan_2f09940d.jpg",
-        name: "Scholar Strategist — Feather Fan",
-        game: "Wuthering Waves",
-        edition: "Official Ver.",
-        maker: "Kuro Games × APEX",
-        rating: "4.8 (92)",
-        scale: "1/7 Scale",
-        height: "27 cm",
-        material: "PVC & ABS",
-        oldPrice: "",
-        price: "Rp 2.550.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Swordswoman_figurine_holding_glo…_a36d45c5.jpg",
-        name: "Frost Swordswoman — Glowing Blade",
-        game: "Honkai: Star Rail",
-        edition: "LED Base",
-        maker: "miHoYo Official",
-        rating: "5.0 (258)",
-        scale: "1/7 Scale",
-        height: "29 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.850.000",
-        price: "Rp 3.490.000",
-        status: "Pre-Order",
-        statusClass: "status-po"
-      },
-      {
-        img: "images/Water_nymph_figurine_catalog_photo_5e152d64.jpg",
-        name: "Hydro Nymph — Lotus Pond Ver.",
-        game: "Genshin Impact",
-        edition: "Fontaine Art",
-        maker: "miHoYo × Good Smile",
-        rating: "4.9 (188)",
-        scale: "1/7 Scale",
-        height: "26 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.150.000",
-        price: "Rp 2.850.000",
-        status: "Ready Stock",
-        statusClass: "status-ready"
-      },
-      {
-        img: "images/Water_nymph_figurine_catalog_photo_b8859fb5.jpg",
-        name: "Oceanid Spirit — Tidal Wave Ver.",
-        game: "Wuthering Waves",
-        edition: "Collector Ver.",
-        maker: "Kuro Games × Myethos",
-        rating: "4.9 (163)",
-        scale: "1/7 Scale",
-        height: "28 cm",
-        material: "PVC & ABS",
-        oldPrice: "Rp 3.400.000",
-        price: "Rp 3.090.000",
-        status: "Pre-Order",
-        statusClass: "status-po"
+    (function () {
+      const CART_KEY = "naga_collectibles_cart_v1";
+      const HISTORY_KEY = "naga_collectibles_history_v1";
+      const PENDING_KEY = "naga_collectibles_pending_v1";
+      const CHANNEL_NAME = "naga_collectibles_qris_channel";
+      const qrisChannel = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+      // Daftar 30 produk figurine
+      const catalogItems = [
+        {
+          id: "kitsune-fox-spirit",
+          img: "images/Anime_figurine_of_fox_spirit_627818a1.jpg",
+          name: "Nine-Tailed Fox Spirit — Kitsune Ver.",
+          game: "Genshin Impact",
+          edition: "Collector Ver.",
+          maker: "miHoYo × APEX-TOYS",
+          rating: "4.9 (184)",
+          scale: "1/7 Scale",
+          height: "27 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.150.000",
+          price: "Rp 2.850.000",
+          priceNum: 2850000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "archery-princess",
+          img: "images/Archery_princess_figure_pulling_bow_cdc821f3.jpg",
+          name: "Archery Princess — Moonlit Bow",
+          game: "Honor of Kings",
+          edition: "Myethos Art",
+          maker: "Tencent × Myethos",
+          rating: "4.9 (132)",
+          scale: "1/7 Scale",
+          height: "28 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.400.000",
+          price: "Rp 3.050.000",
+          priceNum: 3050000,
+          status: "Pre-Order",
+          statusClass: "status-po"
+        },
+        {
+          id: "armored-paladin",
+          img: "images/Armored_paladin_holding_massive_…_097fd1c7.jpg",
+          name: "Armored Paladin — Greatshield Ver.",
+          game: "Arknights",
+          edition: "Heavy Armor",
+          maker: "Hypergryph × APEX",
+          rating: "4.8 (96)",
+          scale: "1/7 Scale",
+          height: "30 cm",
+          material: "Polystone",
+          oldPrice: "Rp 4.200.000",
+          price: "Rp 3.850.000",
+          priceNum: 3850000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "armored-valkyrie",
+          img: "images/Armored_warrior_maiden_holding_s…_988bf65d.jpg",
+          name: "Armored Valkyrie — Crimson Blade",
+          game: "Honkai: Star Rail",
+          edition: "Deluxe Base",
+          maker: "miHoYo Official",
+          rating: "5.0 (210)",
+          scale: "1/7 Scale",
+          height: "29 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.650.000",
+          price: "Rp 3.300.000",
+          priceNum: 3300000,
+          status: "Pre-Order",
+          statusClass: "status-po"
+        },
+        {
+          id: "butterfly-sorceress",
+          img: "images/Butterfly_sorceress_figure_catal…_7e8cc89b.jpg",
+          name: "Butterfly Sorceress — Illusion Wing",
+          game: "Wuthering Waves",
+          edition: "First Batch",
+          maker: "Kuro Games × APEX",
+          rating: "4.9 (118)",
+          scale: "1/7 Scale",
+          height: "26 cm",
+          material: "PVC & ABS",
+          oldPrice: "",
+          price: "Rp 2.750.000",
+          priceNum: 2750000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "celestial-fox-spirit",
+          img: "images/Celestial_fox_spirit_figurine_ca…_f40147e9.jpg",
+          name: "Celestial Fox Spirit — Shrine Maiden",
+          game: "Genshin Impact",
+          edition: "Limited Ed.",
+          maker: "miHoYo × Good Smile",
+          rating: "5.0 (245)",
+          scale: "1/7 Scale",
+          height: "28 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.800.000",
+          price: "Rp 3.450.000",
+          priceNum: 3450000,
+          status: "Stok Terbatas",
+          statusClass: "status-limited"
+        },
+        {
+          id: "cloud-retainer",
+          img: "images/Crane_sage_figurine_catalog_photo_11694017.jpg",
+          name: "Cloud Retainer — Crane Sage Ver.",
+          game: "Genshin Impact",
+          edition: "Liyue Series",
+          maker: "miHoYo × APEX-TOYS",
+          rating: "4.9 (174)",
+          scale: "1/7 Scale",
+          height: "31 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.950.000",
+          price: "Rp 3.600.000",
+          priceNum: 3600000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "cyber-wuxia-ronin",
+          img: "images/Cyber-Wuxia_warrior_figurine_cat…_1c229793.jpg",
+          name: "Cyber-Wuxia Ronin — Neon Shadow",
+          game: "Naraka: Bladepoint",
+          edition: "Cyber Series",
+          maker: "24 Entertainment",
+          rating: "4.8 (88)",
+          scale: "1/6 Scale",
+          height: "32 cm",
+          material: "Resin & PU",
+          oldPrice: "Rp 4.300.000",
+          price: "Rp 3.900.000",
+          priceNum: 3900000,
+          status: "Pre-Order",
+          statusClass: "status-po"
+        },
+        {
+          id: "cyber-wuxia-blade",
+          img: "images/Cyber-Wuxia_warrior_figurine_cat…_bc69608a.jpg",
+          name: "Cyber-Wuxia Blade — Overdrive Ver.",
+          game: "Arknights",
+          edition: "Collector Ver.",
+          maker: "Hypergryph × Ribose",
+          rating: "4.9 (112)",
+          scale: "1/7 Scale",
+          height: "28 cm",
+          material: "PVC & ABS",
+          oldPrice: "",
+          price: "Rp 3.100.000",
+          priceNum: 3100000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "silk-umbrella-dancer",
+          img: "images/Dancer_figurine_holding_umbrella_537882f8.jpg",
+          name: "Silk Umbrella Dancer — Jiangnan Rain",
+          game: "Justice Online",
+          edition: "Myethos Art",
+          maker: "NetEase × Myethos",
+          rating: "5.0 (156)",
+          scale: "1/7 Scale",
+          height: "27 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.250.000",
+          price: "Rp 2.950.000",
+          priceNum: 2950000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "demon-king-obsidian",
+          img: "images/Demon_king_figurine_in_armor_19f61cad.jpg",
+          name: "Demon King — Obsidian Armor",
+          game: "Black Myth: Wukong",
+          edition: "Limited 300",
+          maker: "Game Science Studio",
+          rating: "5.0 (290)",
+          scale: "1/6 Scale",
+          height: "37 cm",
+          material: "Polystone",
+          oldPrice: "Rp 5.600.000",
+          price: "Rp 4.950.000",
+          priceNum: 4950000,
+          status: "Stok Terbatas",
+          statusClass: "status-limited"
+        },
+        {
+          id: "dragon-prince",
+          img: "images/Dragon_prince_figurine_on_stand_20ce971a.jpg",
+          name: "Dragon Prince — Celestial Sovereign",
+          game: "Honkai: Star Rail",
+          edition: "Exclusive",
+          maker: "miHoYo × APEX-TOYS",
+          rating: "5.0 (315)",
+          scale: "1/6 Scale",
+          height: "35 cm",
+          material: "Polystone & PVC",
+          oldPrice: "Rp 5.400.000",
+          price: "Rp 4.850.000",
+          priceNum: 4850000,
+          status: "Stok Terbatas",
+          statusClass: "status-limited"
+        },
+        {
+          id: "shadow-assassin",
+          img: "images/Fantasy_assassin_holding_twin_da…_3b03414e.jpg",
+          name: "Shadow Assassin — Twin Daggers",
+          game: "Naraka: Bladepoint",
+          edition: "Deluxe Ver.",
+          maker: "24 Entertainment",
+          rating: "4.8 (104)",
+          scale: "1/7 Scale",
+          height: "26 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 2.950.000",
+          price: "Rp 2.650.000",
+          priceNum: 2650000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "lantern-maiden",
+          img: "images/Figurine_carrying_traditional_la…_adfcb278.jpg",
+          name: "Lantern Maiden — Mid-Autumn Festival",
+          game: "Genshin Impact",
+          edition: "Festival Ver.",
+          maker: "miHoYo Official",
+          rating: "4.9 (149)",
+          scale: "1/7 Scale",
+          height: "25 cm",
+          material: "PVC & ABS",
+          oldPrice: "",
+          price: "Rp 2.550.000",
+          priceNum: 2550000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "wudang-disciple",
+          img: "images/Figurine_in_martial_arts_stance_72787b9f.jpg",
+          name: "Wudang Disciple — Martial Stance",
+          game: "Black Myth: Wukong",
+          edition: "Action Pose",
+          maker: "Game Science Studio",
+          rating: "4.8 (82)",
+          scale: "1/7 Scale",
+          height: "27 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 2.850.000",
+          price: "Rp 2.600.000",
+          priceNum: 2600000,
+          status: "Pre-Order",
+          statusClass: "status-po"
+        },
+        {
+          id: "guqin-virtuoso",
+          img: "images/Figurine_of_Guqin_musician_bf5a7a9e.jpg",
+          name: "Guqin Virtuoso — Jade Strings",
+          game: "Honor of Kings",
+          edition: "Myethos Art",
+          maker: "Tencent × Myethos",
+          rating: "5.0 (198)",
+          scale: "1/7 Scale",
+          height: "24 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.300.000",
+          price: "Rp 2.980.000",
+          priceNum: 2980000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "taoist-alchemist",
+          img: "images/Figurine_of_Taoist_alchemist_bb9b1267.jpg",
+          name: "Taoist Alchemist — Immortal Gourd",
+          game: "Black Myth: Wukong",
+          edition: "Xianxia Ver.",
+          maker: "Ribose Studio",
+          rating: "4.9 (91)",
+          scale: "1/7 Scale",
+          height: "29 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.100.000",
+          price: "Rp 2.800.000",
+          priceNum: 2800000,
+          status: "Pre-Order",
+          statusClass: "status-po"
+        },
+        {
+          id: "thunder-deity",
+          img: "images/Figurine_of_thunder_deity_e60cf36f.jpg",
+          name: "Thunder Deity — Heavenly Wrath",
+          game: "Genshin Impact",
+          edition: "Electro Ver.",
+          maker: "miHoYo × APEX-TOYS",
+          rating: "5.0 (264)",
+          scale: "1/7 Scale",
+          height: "31 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 4.100.000",
+          price: "Rp 3.750.000",
+          priceNum: 3750000,
+          status: "Stok Terbatas",
+          statusClass: "status-limited"
+        },
+        {
+          id: "imperial-archer",
+          img: "images/Figurine_pulling_traditional_bow_2afec685.jpg",
+          name: "Imperial Archer — Dragon Bow",
+          game: "Naraka: Bladepoint",
+          edition: "Standard Ver.",
+          maker: "24 Entertainment",
+          rating: "4.8 (77)",
+          scale: "1/7 Scale",
+          height: "28 cm",
+          material: "PVC & ABS",
+          oldPrice: "",
+          price: "Rp 2.650.000",
+          priceNum: 2650000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "sky-general-tiger",
+          img: "images/General_riding_mechanical_tiger_9a29da3e.jpg",
+          name: "Sky General & Mechanical White Tiger",
+          game: "Honkai: Star Rail",
+          edition: "Diorama Set",
+          maker: "miHoYo × APEX-TOYS",
+          rating: "5.0 (230)",
+          scale: "1/6 Scale",
+          height: "34 cm",
+          material: "Resin & PVC",
+          oldPrice: "Rp 5.900.000",
+          price: "Rp 5.350.000",
+          priceNum: 5350000,
+          status: "Stok Terbatas",
+          statusClass: "status-limited"
+        },
+        {
+          id: "jade-talisman-mage",
+          img: "images/Mage_wielding_jade_talisman_732d7f92.jpg",
+          name: "Jade Talisman Mage — Mystic Seal",
+          game: "Wuthering Waves",
+          edition: "First Batch",
+          maker: "Kuro Games Official",
+          rating: "4.9 (115)",
+          scale: "1/7 Scale",
+          height: "27 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.050.000",
+          price: "Rp 2.790.000",
+          priceNum: 2790000,
+          status: "Pre-Order",
+          statusClass: "status-po"
+        },
+        {
+          id: "iron-fist-martial",
+          img: "images/Martial_artist_figure_catalog_photo_1e372c2c.jpg",
+          name: "Iron Fist Martial Artist — Tournament",
+          game: "Arknights",
+          edition: "Official Ver.",
+          maker: "Hypergryph × Good Smile",
+          rating: "4.8 (108)",
+          scale: "1/7 Scale",
+          height: "26 cm",
+          material: "PVC & ABS",
+          oldPrice: "",
+          price: "Rp 2.490.000",
+          priceNum: 2490000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "grandmaster-kungfu",
+          img: "images/Martial_artist_figurine_on_stand_e8a8a15b.jpg",
+          name: "Grandmaster Kungfu — Dragon Stand",
+          game: "Black Myth: Wukong",
+          edition: "Collector Ver.",
+          maker: "Game Science Studio",
+          rating: "4.9 (139)",
+          scale: "1/7 Scale",
+          height: "28 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.200.000",
+          price: "Rp 2.890.000",
+          priceNum: 2890000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "change-moon-goddess",
+          img: "images/Moon_goddess_holding_jade_rabbit_a989cd59.jpg",
+          name: "Chang'e Moon Goddess & Jade Rabbit",
+          game: "Honor of Kings",
+          edition: "Lunar Special",
+          maker: "Tencent × Myethos",
+          rating: "5.0 (275)",
+          scale: "1/7 Scale",
+          height: "29 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.600.000",
+          price: "Rp 3.250.000",
+          priceNum: 3250000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "vermilion-phoenix",
+          img: "images/Phoenix_deity_figure_catalog_photo_65065838.jpg",
+          name: "Vermilion Phoenix Deity — Flame Wing",
+          game: "Honkai: Star Rail",
+          edition: "Deluxe Base",
+          maker: "miHoYo × APEX-TOYS",
+          rating: "5.0 (204)",
+          scale: "1/7 Scale",
+          height: "32 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 4.250.000",
+          price: "Rp 3.890.000",
+          priceNum: 3890000,
+          status: "Pre-Order",
+          statusClass: "status-po"
+        },
+        {
+          id: "phoenix-empress",
+          img: "images/Phoenix_figurine_studio_turntabl…_51b7ec16.jpg",
+          name: "Phoenix Empress — Golden Plume",
+          game: "Honor of Kings",
+          edition: "Studio Ed.",
+          maker: "Tencent × Ribose",
+          rating: "4.9 (147)",
+          scale: "1/7 Scale",
+          height: "30 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.500.000",
+          price: "Rp 3.150.000",
+          priceNum: 3150000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "scholar-strategist",
+          img: "images/Scholar_warrior_figurine_with_fan_2f09940d.jpg",
+          name: "Scholar Strategist — Feather Fan",
+          game: "Wuthering Waves",
+          edition: "Official Ver.",
+          maker: "Kuro Games × APEX",
+          rating: "4.8 (92)",
+          scale: "1/7 Scale",
+          height: "27 cm",
+          material: "PVC & ABS",
+          oldPrice: "",
+          price: "Rp 2.550.000",
+          priceNum: 2550000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "frost-swordswoman",
+          img: "images/Swordswoman_figurine_holding_glo…_a36d45c5.jpg",
+          name: "Frost Swordswoman — Glowing Blade",
+          game: "Honkai: Star Rail",
+          edition: "LED Base",
+          maker: "miHoYo Official",
+          rating: "5.0 (258)",
+          scale: "1/7 Scale",
+          height: "29 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.850.000",
+          price: "Rp 3.490.000",
+          priceNum: 3490000,
+          status: "Pre-Order",
+          statusClass: "status-po"
+        },
+        {
+          id: "hydro-nymph",
+          img: "images/Water_nymph_figurine_catalog_photo_5e152d64.jpg",
+          name: "Hydro Nymph — Lotus Pond Ver.",
+          game: "Genshin Impact",
+          edition: "Fontaine Art",
+          maker: "miHoYo × Good Smile",
+          rating: "4.9 (188)",
+          scale: "1/7 Scale",
+          height: "26 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.150.000",
+          price: "Rp 2.850.000",
+          priceNum: 2850000,
+          status: "Ready Stock",
+          statusClass: "status-ready"
+        },
+        {
+          id: "oceanid-spirit",
+          img: "images/Water_nymph_figurine_catalog_photo_b8859fb5.jpg",
+          name: "Oceanid Spirit — Tidal Wave Ver.",
+          game: "Wuthering Waves",
+          edition: "Collector Ver.",
+          maker: "Kuro Games × Myethos",
+          rating: "4.9 (163)",
+          scale: "1/7 Scale",
+          height: "28 cm",
+          material: "PVC & ABS",
+          oldPrice: "Rp 3.400.000",
+          price: "Rp 3.090.000",
+          priceNum: 3090000,
+          status: "Pre-Order",
+          statusClass: "status-po"
+        }
+      ];
+
+      let currentView = "katalog";
+      let pendingOrder = null;
+      let toastTimer = null;
+      let activeDetailId = null;
+      let showcaseStartIndex = 0;
+      let pickedRandomId = null;
+      let isRandomRolling = false;
+      let hasUsedRandomizer = false;
+      let activeVoucher = null;
+
+      function formatRupiah(num) {
+        return "Rp " + Number(num || 0).toLocaleString("id-ID");
       }
-    ];
 
-    function renderCatalog() {
-      const grid = document.getElementById("catalog-grid");
-      const countEl = document.getElementById("catalog-count");
-      if (!grid) return;
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
-      countEl.textContent = `${catalogItems.length} Produk Tersedia`;
+      function getCart() {
+        try {
+          return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
 
-      grid.innerHTML = catalogItems
-        .map((item) => {
-          const oldPriceMarkup = item.oldPrice
-            ? `<span class="price-old-sm">${item.oldPrice}</span>`
-            : "";
+      function saveCart(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        updateCartBadges();
+      }
 
-          return `
-            <article class="product-card">
-              <div class="product-stage">
-                <div class="stage-top-bar">
-                  <span class="game-badge">${item.game}</span>
-                  <span class="edition-badge">${item.edition}</span>
-                </div>
-                <img src="${item.img}" alt="${item.name}">
+      function getHistory() {
+        try {
+          return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(list) {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+      }
+
+      function getPendingOrders() {
+        try {
+          return JSON.parse(localStorage.getItem(PENDING_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function savePendingOrders(list) {
+        localStorage.setItem(PENDING_KEY, JSON.stringify(list));
+        if (qrisChannel) {
+          qrisChannel.postMessage({ type: "NC_QRIS_SYNC", ts: Date.now() });
+        }
+      }
+
+      function syncPendingOrderStatus() {
+        if (!pendingOrder || currentView !== "qris") return;
+        const latest = getPendingOrders().find((o) => o.orderId === pendingOrder.orderId);
+        if (!latest) return;
+
+        if (latest.status === "PAID" && pendingOrder.status !== "PAID") {
+          pendingOrder = latest;
+          const history = getHistory();
+          if (!history.some((h) => h.orderId === latest.orderId)) {
+            history.unshift(latest);
+            saveHistory(history);
+          }
+          saveCart([]);
+          showToast("Pembayaran QRIS berhasil dikonfirmasi!");
+          renderQrisPayment(latest, true);
+        } else if (latest.status === "REJECTED" && pendingOrder.status !== "REJECTED") {
+          pendingOrder = latest;
+          showToast("Pembayaran QRIS ditolak.");
+          renderQrisPayment(latest, false, true);
+        }
+      }
+
+      if (qrisChannel) {
+        qrisChannel.addEventListener("message", function (e) {
+          if (e.data && e.data.type === "NC_QRIS_SYNC") {
+            syncPendingOrderStatus();
+          }
+        });
+      }
+
+      window.addEventListener("storage", function (e) {
+        if (e.key === PENDING_KEY) {
+          syncPendingOrderStatus();
+        }
+      });
+
+      setInterval(syncPendingOrderStatus, 1000);
+
+      function getQtyInCart(productId) {
+        const found = getCart().find((c) => c.id === productId);
+        return found ? found.qty : 0;
+      }
+
+      function addToCart(productId, qty = 1) {
+        const cart = getCart();
+        const existing = cart.find((c) => c.id === productId);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          cart.push({ id: productId, qty: qty });
+        }
+        saveCart(cart);
+      }
+
+      function updateCartQty(productId, delta) {
+        let cart = getCart();
+        const idx = cart.findIndex((c) => c.id === productId);
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) {
+          cart.splice(idx, 1);
+        }
+        saveCart(cart);
+      }
+
+      function removeFromCart(productId) {
+        const cart = getCart().filter((c) => c.id !== productId);
+        saveCart(cart);
+      }
+
+      function calculateVoucherDiscount(cart) {
+        if (!activeVoucher) return 0;
+        const matched = cart.find((c) => c.id === activeVoucher.targetId);
+        if (!matched) return 0;
+        const product = catalogItems.find((p) => p.id === activeVoucher.targetId);
+        if (!product) return 0;
+        return Math.round(product.priceNum * (activeVoucher.percent / 100));
+      }
+
+      function updateCartBadges() {
+        const totalQty = getCart().reduce((sum, item) => sum + item.qty, 0);
+        const navBadge = document.getElementById("nav-cart-count");
+        const headerBadge = document.getElementById("header-cart-count");
+        if (navBadge) navBadge.textContent = totalQty;
+        if (headerBadge) headerBadge.textContent = totalQty;
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2500);
+      }
+
+      function switchView(viewName) {
+        closeProductDetail();
+        currentView = viewName;
+        const views = ["katalog", "cart", "qris", "history"];
+        views.forEach((v) => {
+          const el = document.getElementById("view-" + v);
+          if (el) {
+            el.classList.toggle("hidden", v !== viewName);
+          }
+        });
+
+        document.querySelectorAll(".nav-item[data-view]").forEach((btn) => {
+          const target = btn.getAttribute("data-view");
+          btn.classList.toggle("active", target === viewName || (viewName === "qris" && target === "cart"));
+        });
+
+        if (viewName === "katalog") {
+          renderShowcase();
+          renderCatalog();
+        }
+        if (viewName === "cart") renderCart();
+        if (viewName === "history") renderHistory();
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ==================== HERO SHOWCASE & GACHA RANDOMIZER ==================== */
+      function renderShowcase(rollingMode = false) {
+        const grid = document.getElementById("showcase-cards-grid");
+        const bottomInfo = document.getElementById("showcase-bottom-info");
+        if (!grid) return;
+
+        const cards = [];
+        for (let i = 0; i < 4; i++) {
+          const item = catalogItems[(showcaseStartIndex + i) % catalogItems.length];
+          const isPicked = !rollingMode && pickedRandomId === item.id;
+          cards.push(`
+            <div class="sc-card sc-theme-${i} ${isPicked ? "sc-picked" : ""} ${rollingMode ? "sc-rolling" : ""}" data-id="${escapeHtml(item.id)}" title="Klik untuk lihat detail ${escapeHtml(item.name)}">
+              ${isPicked ? '<span class="sc-picked-badge">✦ TERPILIH</span>' : ""}
+              <div class="sc-img-pop">
+                <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}">
               </div>
+              <h3 class="sc-card-title">${escapeHtml(item.name)}</h3>
+              <p class="sc-card-sub">${escapeHtml(item.game)}<span>${escapeHtml(item.scale)}</span></p>
+            </div>
+          `);
+        }
 
-              <div class="product-body">
-                <div class="product-maker-row">
-                  <span>${item.maker}</span>
-                  <span class="rating-text">★ ${item.rating}</span>
-                </div>
-                <h3 class="product-name">${item.name}</h3>
-                <div class="product-specs">
-                  <span class="spec-pill">${item.scale}</span>
-                  <span class="spec-pill">${item.height}</span>
-                  <span class="spec-pill">${item.material}</span>
-                </div>
+        grid.innerHTML = cards.join("");
 
-                <div class="product-bottom">
-                  <div>
-                    ${oldPriceMarkup}
-                    <span class="price-main-sm">${item.price}</span>
-                  </div>
-                  <span class="status-pill ${item.statusClass}">${item.status}</span>
-                </div>
+        if (bottomInfo) {
+          const endIdx = ((showcaseStartIndex + 3) % catalogItems.length) + 1;
+          bottomInfo.innerHTML = `<span>Menampilkan urutan #${showcaseStartIndex + 1}–#${endIdx} dari 30 koleksi • Klik kartu untuk detail</span>`;
+        }
+      }
+
+      function stepShowcase(delta) {
+        if (isRandomRolling) return;
+        showcaseStartIndex = (showcaseStartIndex + delta + catalogItems.length) % catalogItems.length;
+        renderShowcase();
+      }
+
+      function rollGachaVoucher(winner) {
+        const roll = Math.random();
+        let percent = 10;
+        let rarity = "RARE";
+        if (roll >= 0.85) {
+          percent = 20;
+          rarity = "SSR";
+        } else if (roll >= 0.5) {
+          percent = 15;
+          rarity = "EPIC";
+        }
+        const suffix = Math.random().toString(36).substring(2, 6).toUpperCase();
+        const discountVal = Math.round(winner.priceNum * (percent / 100));
+        return {
+          code: `NAGA-${rarity}${percent}-${suffix}`,
+          percent,
+          rarity,
+          discountVal,
+          targetId: winner.id,
+          targetName: winner.name
+        };
+      }
+
+      function randomizeFigurine() {
+        if (isRandomRolling || hasUsedRandomizer) return;
+        hasUsedRandomizer = true;
+        isRandomRolling = true;
+
+        const btn = document.getElementById("btn-randomize-hero");
+        const addPickedBtn = document.getElementById("btn-picked-add");
+        const resultText = document.getElementById("random-result-text");
+        const voucherBox = document.getElementById("gacha-voucher-box");
+        const limitNote = document.getElementById("gacha-limit-note");
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "✦ Mengacak Figurine...";
+        }
+        if (addPickedBtn) addPickedBtn.classList.add("hidden");
+        if (voucherBox) voucherBox.classList.add("hidden");
+        if (resultText) {
+          resultText.innerHTML = "Sedang memutar gacha dari 30 figurine resmi...";
+        }
+        if (limitNote) {
+          limitNote.textContent = "Kesempatan tersisa: 0× (terpakai pada kunjungan ini)";
+        }
+
+        let ticks = 0;
+        const rollInterval = setInterval(() => {
+          showcaseStartIndex = Math.floor(Math.random() * catalogItems.length);
+          renderShowcase(true);
+          ticks++;
+
+          if (ticks >= 8) {
+            clearInterval(rollInterval);
+            const randomIdx = Math.floor(Math.random() * catalogItems.length);
+            const winner = catalogItems[randomIdx];
+            activeVoucher = rollGachaVoucher(winner);
+
+            showcaseStartIndex = randomIdx;
+            pickedRandomId = winner.id;
+            isRandomRolling = false;
+
+            renderShowcase(false);
+
+            if (btn) {
+              btn.disabled = true;
+              btn.textContent = "✓ Gacha Terpakai";
+            }
+            if (resultText) {
+              resultText.innerHTML = `Hasil Gacha Kamu: <strong>${escapeHtml(winner.name)}</strong> (${escapeHtml(winner.game)} • ${escapeHtml(winner.price)})`;
+            }
+            if (voucherBox) {
+              voucherBox.innerHTML = `
+                <span>🎟️ Voucher ${escapeHtml(activeVoucher.rarity)}:</span>
+                <span class="gacha-voucher-code">${escapeHtml(activeVoucher.code)}</span>
+                <span>Diskon <strong>${activeVoucher.percent}%</strong> (${formatRupiah(activeVoucher.discountVal)}) untuk figurine ini!</span>
+              `;
+              voucherBox.classList.remove("hidden");
+            }
+            if (addPickedBtn) {
+              addPickedBtn.setAttribute("data-id", winner.id);
+              addPickedBtn.classList.remove("hidden");
+            }
+
+            showToast(`Gacha Selesai! Kamu mendapat voucher diskon ${activeVoucher.percent}%!`);
+          }
+        }, 75);
+      }
+
+      /* ==================== PRODUCT DETAIL OVERLAY ==================== */
+      function openProductDetail(productId) {
+        const overlay = document.getElementById("product-detail-overlay");
+        const item = catalogItems.find((p) => p.id === productId);
+        if (!overlay || !item) return;
+
+        activeDetailId = productId;
+        const inCart = getQtyInCart(item.id);
+        const btnText = inCart > 0
+          ? `+ Tambah Lagi (${inCart} di keranjang)`
+          : `+ Tambah ke Keranjang`;
+        const oldPriceHtml = item.oldPrice
+          ? `<span class="detail-price-old">${escapeHtml(item.oldPrice)}</span>`
+          : "";
+
+        overlay.innerHTML = `
+          <div class="detail-card">
+            <button type="button" class="detail-close" id="detail-close-btn" aria-label="Tutup Detail">×</button>
+
+            <div class="detail-media-wrap">
+              <button type="button" class="detail-nav-btn detail-nav-prev" id="detail-prev-btn" aria-label="Produk Sebelumnya">‹</button>
+              <div class="detail-img-frame">
+                <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}">
               </div>
-            </article>
+              <button type="button" class="detail-nav-btn detail-nav-next" id="detail-next-btn" aria-label="Produk Berikutnya">›</button>
+            </div>
+
+            <div class="detail-header-tags">
+              <span class="tag-gold">${escapeHtml(item.game)}</span>
+              <span class="status-pill ${escapeHtml(item.statusClass)}">${escapeHtml(item.status)}</span>
+            </div>
+
+            <h3 class="detail-title" id="detail-modal-title">${escapeHtml(item.name)}</h3>
+
+            <div class="detail-breakdown">
+              <div class="detail-row">
+                <span class="detail-row-k">Pabrikan</span>
+                <span class="detail-row-v">${escapeHtml(item.maker)}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-row-k">Edisi</span>
+                <span class="detail-row-v">${escapeHtml(item.edition)}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-row-k">Skala &amp; Tinggi</span>
+                <span class="detail-row-v">${escapeHtml(item.scale)} • ${escapeHtml(item.height)}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-row-k">Material</span>
+                <span class="detail-row-v">${escapeHtml(item.material)}</span>
+              </div>
+              <div class="detail-row">
+                <span class="detail-row-k">Rating Kolektor</span>
+                <span class="detail-row-v" style="color:var(--gold-light);">★ ${escapeHtml(item.rating)}</span>
+              </div>
+            </div>
+
+            <div class="detail-price-row">
+              <span class="detail-price-label">Harga Resmi</span>
+              <div class="detail-price-val">
+                ${oldPriceHtml}
+                <span class="detail-price-now">${escapeHtml(item.price)}</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block btn-add-cart" data-id="${escapeHtml(item.id)}">
+              ${btnText}
+            </button>
+          </div>
+        `;
+
+        overlay.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeProductDetail() {
+        const overlay = document.getElementById("product-detail-overlay");
+        if (!overlay || overlay.classList.contains("hidden")) return;
+        overlay.classList.add("hidden");
+        overlay.innerHTML = "";
+        activeDetailId = null;
+        document.body.style.overflow = "";
+      }
+
+      function stepProductDetail(delta) {
+        if (!activeDetailId) return;
+        const idx = catalogItems.findIndex((p) => p.id === activeDetailId);
+        if (idx === -1) return;
+        const nextIdx = (idx + delta + catalogItems.length) % catalogItems.length;
+        openProductDetail(catalogItems[nextIdx].id);
+      }
+
+      /* ==================== RENDER KATALOG ==================== */
+      function renderCatalog() {
+        const grid = document.getElementById("catalog-grid");
+        const countEl = document.getElementById("catalog-count");
+        const searchInput = document.getElementById("search-input");
+        if (!grid) return;
+
+        const keyword = searchInput ? searchInput.value.trim().toLowerCase() : "";
+        const filtered = catalogItems.filter((item) => {
+          if (!keyword) return true;
+          return (
+            item.name.toLowerCase().includes(keyword) ||
+            item.game.toLowerCase().includes(keyword) ||
+            item.maker.toLowerCase().includes(keyword)
+          );
+        });
+
+        countEl.textContent = `${filtered.length} Produk Tersedia`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="panel-box empty-state" style="grid-column: 1 / -1;">
+              <h3>Produk tidak ditemukan</h3>
+              <p>Coba gunakan kata kunci nama karakter atau judul game lain.</p>
+            </div>
           `;
-        })
-        .join("");
-    }
+          return;
+        }
 
-    document.addEventListener("DOMContentLoaded", renderCatalog);
+        grid.innerHTML = filtered
+          .map((item) => {
+            const oldPriceMarkup = item.oldPrice
+              ? `<span class="price-old-sm">${escapeHtml(item.oldPrice)}</span>`
+              : "";
+            const inCart = getQtyInCart(item.id);
+            const btnText = inCart > 0
+              ? `+ Tambah Lagi (${inCart} di keranjang)`
+              : `+ Tambah ke Keranjang`;
+
+            return `
+              <article class="product-card">
+                <div class="product-stage" data-id="${escapeHtml(item.id)}" title="Klik gambar untuk lihat detail">
+                  <div class="stage-top-bar">
+                    <span class="game-badge">${escapeHtml(item.game)}</span>
+                    <span class="edition-badge">${escapeHtml(item.edition)}</span>
+                  </div>
+                  <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" loading="lazy">
+                </div>
+
+                <div class="product-body">
+                  <div class="product-maker-row">
+                    <span>${escapeHtml(item.maker)}</span>
+                    <span class="rating-text">★ ${escapeHtml(item.rating)}</span>
+                  </div>
+                  <h3 class="product-name">${escapeHtml(item.name)}</h3>
+                  <div class="product-specs">
+                    <span class="spec-pill">${escapeHtml(item.scale)}</span>
+                    <span class="spec-pill">${escapeHtml(item.height)}</span>
+                    <span class="spec-pill">${escapeHtml(item.material)}</span>
+                  </div>
+
+                  <div class="product-bottom">
+                    <div>
+                      ${oldPriceMarkup}
+                      <span class="price-main-sm">${escapeHtml(item.price)}</span>
+                    </div>
+                    <span class="status-pill ${escapeHtml(item.statusClass)}">${escapeHtml(item.status)}</span>
+                  </div>
+
+                  <button type="button" class="btn btn-primary btn-block btn-add-cart" data-id="${escapeHtml(item.id)}">
+                    ${btnText}
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      /* ==================== RENDER KERANJANG ==================== */
+      function renderCart() {
+        const container = document.getElementById("cart-content");
+        if (!container) return;
+
+        const cart = getCart();
+        if (cart.length === 0) {
+          container.innerHTML = `
+            <div class="panel-box empty-state">
+              <h3>Keranjang Belanja Masih Kosong</h3>
+              <p>Silakan pilih figurine atau resin statue favorit Anda dari katalog resmi kami.</p>
+              <button type="button" class="btn btn-primary btn-back-catalog">
+                ← Kembali ke Katalog
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        let totalItems = 0;
+        let subtotalPrice = 0;
+
+        const itemsHtml = cart
+          .map((c) => {
+            const product = catalogItems.find((p) => p.id === c.id);
+            if (!product) return "";
+            const sub = product.priceNum * c.qty;
+            totalItems += c.qty;
+            subtotalPrice += sub;
+
+            return `
+              <div class="cart-item">
+                <img src="${escapeHtml(product.img)}" alt="${escapeHtml(product.name)}" class="cart-item-img">
+                <div class="cart-item-info">
+                  <div class="cart-item-game">${escapeHtml(product.game)} • ${escapeHtml(product.scale)}</div>
+                  <div class="cart-item-name">${escapeHtml(product.name)}</div>
+                  <div class="cart-item-price">${escapeHtml(product.price)} / pcs</div>
+                </div>
+                <div class="cart-item-controls">
+                  <div class="qty-stepper">
+                    <button type="button" class="qty-btn btn-qty-dec" data-id="${escapeHtml(product.id)}">−</button>
+                    <span class="qty-val">${c.qty}</span>
+                    <button type="button" class="qty-btn btn-qty-inc" data-id="${escapeHtml(product.id)}">+</button>
+                  </div>
+                  <span class="cart-subtotal">${formatRupiah(sub)}</span>
+                  <button type="button" class="btn btn-danger-outline btn-remove-item" data-id="${escapeHtml(product.id)}">Hapus</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        const discount = calculateVoucherDiscount(cart);
+        const finalPrice = Math.max(0, subtotalPrice - discount);
+
+        let voucherSummaryHtml = "";
+        if (discount > 0 && activeVoucher) {
+          voucherSummaryHtml = `
+            <div class="summary-row" style="color:#5ce0a0;font-weight:600;">
+              <span>Voucher Gacha (${escapeHtml(activeVoucher.code)} • ${activeVoucher.percent}%)</span>
+              <span>− ${formatRupiah(discount)}</span>
+            </div>
+          `;
+        } else if (activeVoucher) {
+          voucherSummaryHtml = `
+            <div class="voucher-hint-box">
+              🎟️ Kamu punya voucher <strong>${escapeHtml(activeVoucher.code)}</strong> (Diskon ${activeVoucher.percent}%) khusus untuk <strong>${escapeHtml(activeVoucher.targetName)}</strong>. Tambahkan figurine tersebut ke keranjang untuk mengaktifkan diskon!
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="cart-layout">
+            <div class="panel-box">
+              <h3 class="panel-title">Daftar Item (${totalItems} pcs)</h3>
+              ${itemsHtml}
+            </div>
+
+            <div class="panel-box">
+              <h3 class="panel-title">Ringkasan &amp; Checkout QRIS</h3>
+              <form id="checkout-form">
+                <div class="form-group">
+                  <label class="form-label" for="cust-name">Nama Penerima</label>
+                  <input type="text" id="cust-name" class="form-control" placeholder="Contoh: Budi Santoso" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cust-phone">No. WhatsApp / HP</label>
+                  <input type="tel" id="cust-phone" class="form-control" placeholder="Contoh: 081234567890" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cust-address">Alamat Pengiriman Lengkap</label>
+                  <textarea id="cust-address" class="form-control" rows="3" placeholder="Jl. Sudirman No. 10, Jakarta" required></textarea>
+                </div>
+
+                <div class="summary-row">
+                  <span>Total Barang (${totalItems} pcs)</span>
+                  <span>${formatRupiah(subtotalPrice)}</span>
+                </div>
+                ${voucherSummaryHtml}
+                <div class="summary-row">
+                  <span>Packing Kayu &amp; Asuransi</span>
+                  <span style="color:#5ce0a0;font-weight:600;">GRATIS</span>
+                </div>
+                <div class="summary-total">
+                  <span>Total Tagihan</span>
+                  <span>${formatRupiah(finalPrice)}</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  Bayar dengan QRIS →
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ==================== RENDER PEMBAYARAN QRIS & STRUK ==================== */
+      function generateQrisSvg() {
+        return `
+          <svg class="qris-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Kode QRIS">
+            <rect width="100" height="100" fill="#ffffff"/>
+            <rect x="6" y="6" width="24" height="24" fill="#111827"/>
+            <rect x="10" y="10" width="16" height="16" fill="#ffffff"/>
+            <rect x="14" y="14" width="8" height="8" fill="#111827"/>
+
+            <rect x="70" y="6" width="24" height="24" fill="#111827"/>
+            <rect x="74" y="10" width="16" height="16" fill="#ffffff"/>
+            <rect x="78" y="14" width="8" height="8" fill="#111827"/>
+
+            <rect x="6" y="70" width="24" height="24" fill="#111827"/>
+            <rect x="10" y="74" width="16" height="16" fill="#ffffff"/>
+            <rect x="14" y="78" width="8" height="8" fill="#111827"/>
+
+            <rect x="36" y="8" width="4" height="4" fill="#111827"/>
+            <rect x="44" y="8" width="8" height="4" fill="#111827"/>
+            <rect x="56" y="8" width="4" height="4" fill="#111827"/>
+            <rect x="40" y="14" width="4" height="8" fill="#111827"/>
+            <rect x="52" y="14" width="8" height="4" fill="#111827"/>
+            <rect x="36" y="24" width="12" height="4" fill="#111827"/>
+            <rect x="56" y="22" width="6" height="6" fill="#111827"/>
+
+            <rect x="8" y="36" width="6" height="4" fill="#111827"/>
+            <rect x="18" y="36" width="8" height="6" fill="#111827"/>
+            <rect x="32" y="36" width="6" height="6" fill="#111827"/>
+            <rect x="44" y="34" width="12" height="12" fill="#c83e3b"/>
+            <rect x="47" y="37" width="6" height="6" fill="#ffffff"/>
+            <rect x="62" y="36" width="8" height="4" fill="#111827"/>
+            <rect x="76" y="36" width="10" height="6" fill="#111827"/>
+            <rect x="90" y="36" width="4" height="8" fill="#111827"/>
+
+            <rect x="6" y="46" width="4" height="10" fill="#111827"/>
+            <rect x="14" y="48" width="12" height="4" fill="#111827"/>
+            <rect x="32" y="48" width="6" height="8" fill="#111827"/>
+            <rect x="60" y="46" width="6" height="10" fill="#111827"/>
+            <rect x="72" y="48" width="8" height="4" fill="#111827"/>
+            <rect x="84" y="50" width="10" height="6" fill="#111827"/>
+
+            <rect x="10" y="58" width="8" height="6" fill="#111827"/>
+            <rect x="24" y="58" width="6" height="6" fill="#111827"/>
+            <rect x="38" y="56" width="10" height="4" fill="#111827"/>
+            <rect x="52" y="58" width="4" height="8" fill="#111827"/>
+            <rect x="64" y="60" width="12" height="4" fill="#111827"/>
+            <rect x="80" y="60" width="6" height="6" fill="#111827"/>
+
+            <rect x="36" y="68" width="6" height="8" fill="#111827"/>
+            <rect x="46" y="70" width="8" height="4" fill="#111827"/>
+            <rect x="58" y="68" width="6" height="6" fill="#111827"/>
+            <rect x="70" y="70" width="8" height="8" fill="#111827"/>
+            <rect x="84" y="72" width="10" height="4" fill="#111827"/>
+
+            <rect x="36" y="82" width="10" height="4" fill="#111827"/>
+            <rect x="50" y="80" width="6" height="8" fill="#111827"/>
+            <rect x="62" y="82" width="8" height="4" fill="#111827"/>
+            <rect x="76" y="84" width="6" height="10" fill="#111827"/>
+            <rect x="88" y="82" width="6" height="6" fill="#111827"/>
+            <rect x="36" y="90" width="8" height="4" fill="#111827"/>
+            <rect x="58" y="90" width="12" height="4" fill="#111827"/>
+          </svg>
+        `;
+      }
+
+      function renderQrisPayment(order, isPaid = false, isRejected = false) {
+        const container = document.getElementById("qris-content");
+        if (!container || !order) return;
+
+        if (isPaid) {
+          const itemsReceiptHtml = (order.items || []).map((item) => `
+            <div style="display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-bottom:1px dashed var(--border); font-size:0.84rem;">
+              <span style="text-align:left; color:var(--text-main);">${escapeHtml(item.name)} <strong style="color:var(--gold-light);">(${item.qty}x)</strong></span>
+              <span style="white-space:nowrap; font-weight:600;">${formatRupiah(item.price * item.qty)}</span>
+            </div>
+          `).join("");
+
+          const voucherReceiptHtml = order.voucherDiscount > 0 ? `
+            <div style="display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:0.84rem; color:#5ce0a0;">
+              <span>Voucher Gacha (${escapeHtml(order.voucherCode)})</span>
+              <span>− ${formatRupiah(order.voucherDiscount)}</span>
+            </div>
+          ` : "";
+
+          container.innerHTML = `
+            <div class="qris-card">
+              <div class="payment-success-icon">✓</div>
+              <span class="qris-header-badge">PEMBAYARAN BERHASIL • LUNAS</span>
+              <h3 style="font-size:1.35rem; margin-bottom:4px;">Struk Pembelian Resmi</h3>
+              <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:16px;">
+                Terima kasih, <strong>${escapeHtml(order.customer.name)}</strong>! Pesanan Anda telah terkonfirmasi.
+              </p>
+
+              <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:left; margin-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">
+                  <span>No. Invoice</span>
+                  <strong style="color:var(--gold-light);">${escapeHtml(order.orderId)}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">
+                  <span>Ref Approval QRIS</span>
+                  <strong style="color:#5ce0a0;">${escapeHtml(order.approvalRef || "-")}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">
+                  <span>Waktu Lunas</span>
+                  <span>${escapeHtml(order.paidAt || order.date)}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+                  <span>Penerima</span>
+                  <span style="text-align:right;">${escapeHtml(order.customer.name)} (${escapeHtml(order.customer.phone)})</span>
+                </div>
+
+                <div style="font-size:0.75rem; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:6px;">
+                  Rincian Produk
+                </div>
+                ${itemsReceiptHtml}
+                ${voucherReceiptHtml}
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:1.05rem; font-weight:800; color:var(--gold);">
+                  <span>Total Dibayar</span>
+                  <span>${formatRupiah(order.total)}</span>
+                </div>
+              </div>
+
+              <div class="qris-actions">
+                <button type="button" class="btn btn-primary btn-block btn-back-catalog">
+                  ← Kembali ke Katalog
+                </button>
+                <button type="button" class="btn btn-secondary btn-block" id="btn-goto-history">
+                  Lihat Riwayat Transaksi
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (isRejected) {
+          container.innerHTML = `
+            <div class="qris-card">
+              <span class="qris-header-badge" style="color:#ff8a87; border-color:rgba(200,62,59,0.5);">PEMBAYARAN DITOLAK</span>
+              <h3 style="font-size:1.3rem; margin:10px 0 8px;">Transaksi Dibatalkan</h3>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">
+                Pesanan <strong>${escapeHtml(order.orderId)}</strong> ditolak pada simulator QRIS.
+              </p>
+              <div class="qris-actions">
+                <button type="button" class="btn btn-primary btn-block" id="btn-back-to-cart">
+                  ← Kembali ke Keranjang
+                </button>
+                <button type="button" class="btn btn-secondary btn-block btn-back-catalog">
+                  Kembali ke Katalog
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="qris-card">
+            <span class="qris-header-badge">QRIS • MENUNGGU KONFIRMASI</span>
+            <p style="font-size:0.86rem; color:var(--text-muted);">ID Pesanan: <strong>${escapeHtml(order.orderId)}</strong></p>
+            <div class="qris-amount">${formatRupiah(order.total)}</div>
+
+            <div class="qris-box">
+              <div class="qris-merchant">NAGA COLLECTIBLES ID</div>
+              <div class="qris-nmid">NMID: ID1020258899001</div>
+              ${generateQrisSvg()}
+              <div style="font-size:0.72rem; color:#4b5563; font-weight:600;">
+                Menunggu approval dari file approve.html...
+              </div>
+            </div>
+
+            <div class="qris-wallets">
+              <span>GOPAY</span>
+              <span>OVO</span>
+              <span>DANA</span>
+              <span>SHOPEEPAY</span>
+              <span>BCA MOBILE</span>
+              <span>LIVIN' MANDIRI</span>
+            </div>
+
+            <div class="qris-actions">
+              <button type="button" class="btn btn-secondary btn-block" id="btn-back-to-cart">
+                ← Kembali ke Keranjang
+              </button>
+              <button type="button" class="btn btn-secondary btn-block btn-back-catalog">
+                Kembali ke Katalog
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ==================== RENDER RIWAYAT TRANSAKSI ==================== */
+      function renderHistory() {
+        const container = document.getElementById("history-content");
+        if (!container) return;
+
+        const history = getHistory();
+        if (history.length === 0) {
+          container.innerHTML = `
+            <div class="panel-box empty-state">
+              <h3>Belum Ada Riwayat Transaksi</h3>
+              <p>Transaksi yang sudah dibayar melalui QRIS akan tercatat di sini.</p>
+              <button type="button" class="btn btn-primary btn-back-catalog">
+                ← Kembali ke Katalog
+              </button>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="history-list">
+            ${history
+              .map((tx) => {
+                const itemsSummary = tx.items
+                  .map((i) => `${escapeHtml(i.name)} (${i.qty}x)`)
+                  .join(", ");
+                const voucherNote = tx.voucherDiscount > 0
+                  ? `<div style="font-size:0.8rem; color:#5ce0a0; margin-top:4px;">🎟️ Voucher ${escapeHtml(tx.voucherCode)} (− ${formatRupiah(tx.voucherDiscount)})</div>`
+                  : "";
+                return `
+                  <div class="history-card">
+                    <div class="history-top">
+                      <div>
+                        <strong style="color:var(--gold-light);">${escapeHtml(tx.orderId)}</strong>
+                        <span style="color:var(--text-muted); font-size:0.8rem; margin-left:8px;">${escapeHtml(tx.date)}</span>
+                      </div>
+                      <span class="status-pill status-ready">Lunas • QRIS</span>
+                    </div>
+                    <div class="history-items">
+                      <strong>Produk:</strong> ${itemsSummary}
+                      ${voucherNote}
+                    </div>
+                    <div class="history-bottom">
+                      <span style="color:var(--text-muted);">Penerima: ${escapeHtml(tx.customer.name)} (${escapeHtml(tx.customer.phone)})</span>
+                      <strong style="color:var(--gold); font-size:1rem;">Total: ${formatRupiah(tx.total)}</strong>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      }
+
+      /* ==================== EVENT LISTENERS ==================== */
+      document.addEventListener("click", function (e) {
+        if (e.target.closest("#btn-randomize-hero")) {
+          randomizeFigurine();
+          return;
+        }
+
+        if (e.target.closest("#showcase-prev-btn")) {
+          stepShowcase(-1);
+          return;
+        }
+
+        if (e.target.closest("#showcase-next-btn")) {
+          stepShowcase(1);
+          return;
+        }
+
+        const pickedAddBtn = e.target.closest("#btn-picked-add");
+        if (pickedAddBtn) {
+          const id = pickedAddBtn.getAttribute("data-id");
+          const item = catalogItems.find((p) => p.id === id);
+          if (!item) return;
+          addToCart(id, 1);
+          showToast(item.name + " + voucher diskon ditambahkan ke keranjang!");
+          renderCatalog();
+          return;
+        }
+
+        const scCard = e.target.closest(".sc-card");
+        if (scCard) {
+          openProductDetail(scCard.getAttribute("data-id"));
+          return;
+        }
+
+        if (e.target.closest("#detail-close-btn") || e.target.id === "product-detail-overlay") {
+          closeProductDetail();
+          return;
+        }
+
+        if (e.target.closest("#detail-prev-btn")) {
+          stepProductDetail(-1);
+          return;
+        }
+
+        if (e.target.closest("#detail-next-btn")) {
+          stepProductDetail(1);
+          return;
+        }
+
+        const stageEl = e.target.closest(".product-stage");
+        if (stageEl) {
+          openProductDetail(stageEl.getAttribute("data-id"));
+          return;
+        }
+
+        const navBtn = e.target.closest(".nav-item[data-view]");
+        if (navBtn) {
+          switchView(navBtn.getAttribute("data-view"));
+          return;
+        }
+
+        if (e.target.closest("#brand-home") || e.target.closest(".btn-back-catalog")) {
+          switchView("katalog");
+          return;
+        }
+
+        if (e.target.closest("#header-cart-btn")) {
+          switchView("cart");
+          return;
+        }
+
+        const addBtn = e.target.closest(".btn-add-cart");
+        if (addBtn) {
+          const id = addBtn.getAttribute("data-id");
+          const item = catalogItems.find((p) => p.id === id);
+          if (!item) return;
+          addToCart(id, 1);
+          showToast(item.name + " ditambahkan ke keranjang");
+          renderCatalog();
+          if (activeDetailId === id) {
+            openProductDetail(id);
+          }
+          return;
+        }
+
+        const incBtn = e.target.closest(".btn-qty-inc");
+        if (incBtn) {
+          updateCartQty(incBtn.getAttribute("data-id"), 1);
+          renderCart();
+          return;
+        }
+
+        const decBtn = e.target.closest(".btn-qty-dec");
+        if (decBtn) {
+          updateCartQty(decBtn.getAttribute("data-id"), -1);
+          renderCart();
+          return;
+        }
+
+        const removeBtn = e.target.closest(".btn-remove-item");
+        if (removeBtn) {
+          removeFromCart(removeBtn.getAttribute("data-id"));
+          showToast("Produk dihapus dari keranjang");
+          renderCart();
+          return;
+        }
+
+        if (e.target.closest("#btn-back-to-cart")) {
+          switchView("cart");
+          return;
+        }
+
+        if (e.target.closest("#btn-goto-history")) {
+          switchView("history");
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (!activeDetailId) return;
+        if (e.key === "Escape") closeProductDetail();
+        if (e.key === "ArrowLeft") stepProductDetail(-1);
+        if (e.key === "ArrowRight") stepProductDetail(1);
+      });
+
+      document.addEventListener("submit", function (e) {
+        if (e.target && e.target.id === "checkout-form") {
+          e.preventDefault();
+          const cart = getCart();
+          if (cart.length === 0) return;
+
+          const name = document.getElementById("cust-name").value.trim();
+          const phone = document.getElementById("cust-phone").value.trim();
+          const address = document.getElementById("cust-address").value.trim();
+
+          let subtotal = 0;
+          const items = cart.map((c) => {
+            const p = catalogItems.find((prod) => prod.id === c.id);
+            subtotal += p.priceNum * c.qty;
+            return {
+              id: p.id,
+              name: p.name,
+              qty: c.qty,
+              price: p.priceNum
+            };
+          });
+
+          const voucherDiscount = calculateVoucherDiscount(cart);
+          const total = Math.max(0, subtotal - voucherDiscount);
+
+          pendingOrder = {
+            orderId: "NC-" + Date.now().toString().slice(-6),
+            date: new Date().toLocaleString("id-ID", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit"
+            }),
+            status: "PENDING",
+            customer: { name, phone, address },
+            items,
+            voucherCode: voucherDiscount > 0 && activeVoucher ? activeVoucher.code : null,
+            voucherDiscount,
+            total,
+            approvalRef: null,
+            paidAt: null,
+            rejectedAt: null
+          };
+
+          const pendingList = getPendingOrders();
+          pendingList.unshift(pendingOrder);
+          savePendingOrders(pendingList);
+
+          switchView("qris");
+          renderQrisPayment(pendingOrder, false);
+        }
+      });
+
+      const searchInput = document.getElementById("search-input");
+      if (searchInput) {
+        searchInput.addEventListener("input", function () {
+          if (currentView !== "katalog") {
+            switchView("katalog");
+          } else {
+            renderCatalog();
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        updateCartBadges();
+        renderShowcase();
+        renderCatalog();
+      });
+    })();
   </script>
 </body>
 </html>
