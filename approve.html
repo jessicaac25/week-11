@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRIS Approve Simulator — NAGA COLLECTIBLES</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #12151e;
+      --card: #171b26;
+      --text: #f3f4f6;
+      --muted: #9aa3b2;
+      --border: #252a38;
+      --gold: #d4af37;
+      --green: #2ea06b;
+      --green-bg: rgba(46, 160, 107, 0.16);
+      --red: #ff8a87;
+      --red-bg: rgba(200, 62, 59, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 16px 60px;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .head h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .head p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .live-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #5ce0a0;
+      background-color: var(--green-bg);
+      border: 1px solid rgba(46, 160, 107, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #5ce0a0;
+      animation: blink 1.4s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 22px 0 10px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tx-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tx-card.highlight {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.3);
+    }
+
+    .tx-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f3d778;
+    }
+
+    .tx-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .tx-items {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .tx-amount {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 6px;
+    }
+
+    .tx-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: filter 0.2s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-approve {
+      background-color: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-reject {
+      background-color: transparent;
+      border-color: rgba(200, 62, 59, 0.45);
+      color: var(--red);
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .tag-paid {
+      background-color: var(--green-bg);
+      color: #5ce0a0;
+      border: 1px solid rgba(46, 160, 107, 0.4);
+    }
+
+    .tag-rejected {
+      background-color: var(--red-bg);
+      color: var(--red);
+      border: 1px solid rgba(200, 62, 59, 0.45);
+    }
+
+    .empty {
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .log {
+      margin-top: 20px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>QRIS Approve Simulator</h1>
+        <p>Konfirmasi pembayaran QRIS NAGA COLLECTIBLES secara realtime</p>
+      </div>
+      <span class="live-pill"><span class="dot"></span> LIVE SYNC</span>
+    </header>
+
+    <div id="sim-root"></div>
+    <div id="sim-log" class="log"></div>
+  </div>
+
+  <script>
+    (function () {
+      const PENDING_KEY = "naga_collectibles_pending_v1";
+      const CHANNEL_NAME = "naga_collectibles_qris_channel";
+      const channel = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+      const root = document.getElementById("sim-root");
+      const logEl = document.getElementById("sim-log");
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatRupiah(num) {
+        return "Rp " + Number(num || 0).toLocaleString("id-ID");
+      }
+
+      function getOrders() {
+        try {
+          return JSON.parse(localStorage.getItem(PENDING_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveOrders(list) {
+        localStorage.setItem(PENDING_KEY, JSON.stringify(list));
+        if (channel) {
+          channel.postMessage({ type: "NC_QRIS_SYNC", ts: Date.now() });
+        }
+      }
+
+      function updateOrderStatus(orderId, newStatus) {
+        const orders = getOrders();
+        const target = orders.find((o) => o.orderId === orderId);
+        if (!target) return;
+
+        target.status = newStatus;
+        if (newStatus === "PAID") {
+          target.approvalRef = "APR-" + Math.floor(100000 + Math.random() * 900000);
+          target.paidAt = new Date().toLocaleTimeString("id-ID");
+        } else if (newStatus === "REJECTED") {
+          target.rejectedAt = new Date().toLocaleTimeString("id-ID");
+        }
+
+        saveOrders(orders);
+        logEl.textContent = `Status ${orderId} diubah menjadi ${newStatus} pada ${new Date().toLocaleTimeString("id-ID")}`;
+        render();
+      }
+
+      function render() {
+        const orders = getOrders();
+        const pending = orders.filter((o) => o.status === "PENDING");
+        const processed = orders.filter((o) => o.status !== "PENDING");
+
+        let html = `<div class="section-label">Menunggu Konfirmasi (${pending.length})</div>`;
+
+        if (pending.length === 0) {
+          html += `<div class="empty">Belum ada transaksi PENDING. Lakukan checkout di tokoonline.html terlebih dahulu.</div>`;
+        } else {
+          html += `<div class="list">` + pending.map((o, idx) => {
+            const itemsSummary = (o.items || []).map((i) => `${escapeHtml(i.name)} (${i.qty}x)`).join(", ");
+            return `
+              <div class="tx-card ${idx === 0 ? "highlight" : ""}">
+                <div>
+                  <div class="tx-id">${escapeHtml(o.orderId)}</div>
+                  <div class="tx-meta">${escapeHtml(o.customer.name)} (${escapeHtml(o.customer.phone)}) &bull; ${escapeHtml(o.date)}</div>
+                  <div class="tx-items">${itemsSummary}</div>
+                  <div class="tx-amount">${formatRupiah(o.total)}</div>
+                </div>
+                <div class="tx-actions">
+                  <button type="button" class="btn btn-approve" data-action="PAID" data-id="${escapeHtml(o.orderId)}">✓ Approve</button>
+                  <button type="button" class="btn btn-reject" data-action="REJECTED" data-id="${escapeHtml(o.orderId)}">Tolak</button>
+                </div>
+              </div>
+            `;
+          }).join("") + `</div>`;
+        }
+
+        html += `<div class="section-label">Sudah Diproses (${processed.length})</div>`;
+        if (processed.length === 0) {
+          html += `<div class="empty">Belum ada riwayat konfirmasi.</div>`;
+        } else {
+          html += `<div class="list">` + processed.map((o) => {
+            const tagClass = o.status === "PAID" ? "tag-paid" : "tag-rejected";
+            return `
+              <div class="tx-card">
+                <div>
+                  <div class="tx-id">${escapeHtml(o.orderId)}</div>
+                  <div class="tx-meta">${escapeHtml(o.customer.name)} &bull; ${o.approvalRef ? "Ref: " + escapeHtml(o.approvalRef) : ""}</div>
+                  <div class="tx-amount">${formatRupiah(o.total)}</div>
+                </div>
+                <span class="tag ${tagClass}">${escapeHtml(o.status)}</span>
+              </div>
+            `;
+          }).join("") + `</div>`;
+        }
+
+        root.innerHTML = html;
+      }
+
+      root.addEventListener("click", function (e) {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        updateOrderStatus(btn.getAttribute("data-id"), btn.getAttribute("data-action"));
+      });
+
+      if (channel) {
+        channel.addEventListener("message", function (e) {
+          if (e.data && e.data.type === "NC_QRIS_SYNC") render();
+        });
+      }
+
+      window.addEventListener("storage", function (e) {
+        if (e.key === PENDING_KEY) render();
+      });
+
+      setInterval(render, 1000);
+      render();
+    })();
+  </script>
+</body>
+</html>
